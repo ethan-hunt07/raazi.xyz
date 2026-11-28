@@ -41,7 +41,7 @@
         links.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['work', 'systems', 'lab', 'experience', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    ['top', 'work', 'systems', 'lab', 'experience', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
   /* ---------- reveal: only elements that start below the fold, so nothing flashes ---------- */
@@ -139,6 +139,38 @@
   }
   $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copy(b.getAttribute('data-copy')); }); });
 
+  /* ---------- résumé preview (falls back to opening the PDF without JS) ---------- */
+  var cvd = $('#resume-dlg'), cvImg = $('#resume-img');
+  function showResume() {
+    if (!cvd || typeof cvd.showModal !== 'function') { window.open('/resume.pdf', '_blank', 'noopener'); return; }
+    if (!cvImg.getAttribute('src')) cvImg.setAttribute('src', '/assets/img/resume.png?v=1');
+    document.documentElement.classList.add('modal-open');
+    cvd.showModal();
+    $('.paper', cvd).scrollTop = 0;
+  }
+  if (cvd) {
+    cvd.addEventListener('close', function () { document.documentElement.classList.remove('modal-open'); $('.paper', cvd).classList.remove('zoomed'); });
+    cvImg.addEventListener('click', function (e) {
+      var paper = cvImg.parentNode, r = cvImg.getBoundingClientRect();
+      var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      paper.classList.toggle('zoomed');
+      /* keep the spot that was clicked under the pointer */
+      requestAnimationFrame(function () { setTimeout(function () {
+        var n = cvImg.getBoundingClientRect(), pr = paper.getBoundingClientRect();
+        paper.scrollLeft += (n.left + fx * n.width) - e.clientX;
+        paper.scrollTop += (n.top + fy * n.height) - e.clientY;
+      }, 320); });
+    });
+    cvd.addEventListener('click', function (e) { if (e.target === cvd) cvd.close(); });
+    $('[data-close]', cvd).addEventListener('click', function () { cvd.close(); });
+    $$('[data-resume]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; /* let people open it in a tab */
+        e.preventDefault(); showResume();
+      });
+    });
+  }
+
   /* ---------- command palette ---------- */
   var dlg = $('#palette'), q = $('#palette-q'), list = $('#palette-list');
   if (!dlg || typeof dlg.showModal !== 'function') { $$('[data-open-palette]').forEach(function (b) { b.hidden = true; }); return; }
@@ -153,6 +185,7 @@
     { label: 'Side projects', hint: 'Section', run: go('projects'), keys: 'github open source' },
     { label: 'Contact', hint: 'Section', run: go('contact'), keys: 'email hire' },
     { label: 'Copy email address', hint: 'Action', run: function () { copy('7raazi7@gmail.com'); }, keys: 'mail' },
+    { label: 'View résumé', hint: 'Preview', run: function () { showResume(); }, keys: 'resume cv preview' },
     { label: 'Download résumé (PDF)', hint: 'Action', run: function () { var a = document.createElement('a'); a.href = '/resume.pdf'; a.download = 'Sheikh_Raazi_Resume.pdf'; a.click(); }, keys: 'resume cv pdf' },
     { label: 'Open LinkedIn', hint: 'Link', run: open('https://linkedin.com/in/raazi-sheikh'), keys: 'career' },
     { label: 'Open GitHub', hint: 'Link', run: open('https://github.com/raazi07'), keys: 'code' },

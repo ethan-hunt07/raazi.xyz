@@ -33,11 +33,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=7">
+<link rel="stylesheet" href="/assets/css/site.css?v=11">
 
-<script src="/assets/js/flow.js?v=7" defer></script>
-<script src="/assets/js/lab.js?v=7" defer></script>
-<script src="/assets/js/app.js?v=7" defer></script>
+<script src="/assets/js/flow.js?v=11" defer></script>
+<script src="/assets/js/lab.js?v=11" defer></script>
+<script src="/assets/js/app.js?v=11" defer></script>
 
 <script type="application/ld+json">
 {
@@ -90,7 +90,7 @@
         <p class="lede">I build AI developer tools and the reliable systems underneath them, from LLM agents that diagnose firewall bugs to failover that keeps the firewalls up.</p>
         <div class="cta">
           <a class="btn solid mono" href="#work">See the work <span aria-hidden="true">↓</span></a>
-          <a class="btn mono" href="/resume.pdf" download="Sheikh_Raazi_Resume.pdf">Résumé, PDF <span aria-hidden="true">↓</span></a>
+          <a class="btn mono" href="/resume.pdf" target="_blank" rel="noopener" data-resume>View résumé <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="hud" aria-hidden="true">
@@ -118,10 +118,9 @@
 
   <div class="wrap">
     <div class="metrics" role="list">
-      <div class="metric" role="listitem"><strong data-count="1000" data-suffix="+">1,000+</strong><span>engineers on Orbit, the AI developer platform I helped build</span></div>
+      <div class="metric" role="listitem"><strong data-count="1000" data-suffix="+">1,000+</strong><span>engineers on Orbit, Cisco Netsec AI developer platform I helped build</span></div>
       <div class="metric" role="listitem"><strong data-count="104">104</strong><span>reusable agent skills, from bug intake to engineer-approved fixes</span></div>
       <div class="metric" role="listitem"><strong data-count="90" data-suffix="%">90%</strong><span>faster high-availability config sync between firewall peers</span></div>
-      <div class="metric" role="listitem"><strong data-count="52">52</strong><span>high-availability defects triaged in one review half, 10 fixes shipped</span></div>
     </div>
   </div>
 
@@ -541,7 +540,7 @@
     <div class="cv">
       <aside>
         <p>From an intern on the firewall high-availability team to building the AI platform that helps that team ship fixes. I like problems where correctness matters and the system has to explain itself.</p>
-        <a class="btn mono" href="/resume.pdf" download="Sheikh_Raazi_Resume.pdf">Full résumé, PDF <span aria-hidden="true">↓</span></a>
+        <div class="cv-acts"><a class="btn mono solid" href="/resume.pdf" target="_blank" rel="noopener" data-resume>View résumé <span aria-hidden="true">↗</span></a><a class="btn mono" href="/resume.pdf" download="Sheikh_Raazi_Resume.pdf">PDF <span aria-hidden="true">↓</span></a></div>
         <div class="skills">
           <div><h3 class="mono">Applied AI</h3><p>LLM agents, agent orchestration, MCP, context engineering, RAG, fixture-based evaluation, workflow observability</p></div>
           <div><h3 class="mono">Backend &amp; tooling</h3><p>Python, TypeScript, C++, Java, Perl, SQL, FastAPI, Pydantic, PostgreSQL, MongoDB, Grafana, VS Code extensions</p></div>
@@ -613,16 +612,16 @@
   <section class="block wrap" id="projects" aria-labelledby="proj-h">
     <div class="head"><span class="mono">05</span><h2 id="proj-h">Side projects</h2><span class="mono count">Outside Cisco</span></div>
     <ul class="rows">
-      <li><div class="row" tabindex="0">
+      <li><a class="row" href="https://ribh.raazi.xyz/" rel="noopener">
         <h3>Ribh</h3>
         <p>Billing and profit control for parts-and-fitting businesses on QuickBooks Online. Django, PostgreSQL and HTMX, with OAuth and encrypted tokens, hourly sync plus nightly re-checks, and a reconciliation check that matched QuickBooks' reports to the riyal across 12 months of anonymised client data.</p>
-        <span class="mono meta">Pilot · Private</span><span class="arrow" aria-hidden="true"></span>
-      </div></li>
-      <li><div class="row" tabindex="0">
+        <span class="mono meta">In use · Client app</span><span class="arrow" aria-hidden="true">↗</span>
+      </a></li>
+      <li><a class="row" href="https://www.topinnovation.qa/" rel="noopener">
         <h3>Top Innovation Garage</h3>
         <p>An English and Arabic Shopify storefront for an off-road and performance parts retailer in Qatar: a custom Liquid theme, a 111-product catalog migrated from 9 vendors, and a vehicle parts finder.</p>
-        <span class="mono meta">Shopify · Pre-launch</span><span class="arrow" aria-hidden="true"></span>
-      </div></li>
+        <span class="mono meta">Live · Shopify</span><span class="arrow" aria-hidden="true">↗</span>
+      </a></li>
       <li><a class="row" href="https://github.com/raazi07/Distributed-Control-Plane" rel="noopener">
         <h3>Distributed Control Plane</h3>
         <p>Java and Spring Boot. Transactional leader election and epoch-based fencing keep exactly one leader active through network partitions.</p>
@@ -648,7 +647,7 @@
     <div class="links">
       <a href="https://linkedin.com/in/raazi-sheikh" rel="noopener"><span class="mono"><span>Career</span><span aria-hidden="true">↗</span></span><strong>LinkedIn</strong></a>
       <a href="https://github.com/raazi07" rel="noopener"><span class="mono"><span>Code</span><span aria-hidden="true">↗</span></span><strong>GitHub</strong></a>
-      <a href="/resume.pdf" download="Sheikh_Raazi_Resume.pdf"><span class="mono"><span>PDF</span><span aria-hidden="true">↓</span></span><strong>Résumé</strong></a>
+      <a href="/resume.pdf" target="_blank" rel="noopener" data-resume><span class="mono"><span>One page</span><span aria-hidden="true">↗</span></span><strong>Résumé</strong></a>
     </div>
     <div class="colophon mono">
       <span>&copy; 2026 Sheikh Raazi</span>
@@ -666,6 +665,18 @@
   </label>
   <ul id="palette-list" role="listbox" aria-label="Commands"></ul>
   <footer class="mono"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> run</span><span><kbd>esc</kbd> close</span></footer>
+</dialog>
+
+<dialog class="cv-dlg" id="resume-dlg" aria-labelledby="cvd-h">
+  <header>
+    <h2 id="cvd-h" class="mono">Résumé <span>· one page · updated Nov 2026</span></h2>
+    <div class="acts">
+      <a class="btn sm mono solid" href="/resume.pdf" download="Sheikh_Raazi_Resume.pdf"><span class="long">Download </span>PDF <span aria-hidden="true">↓</span></a>
+      <a class="btn sm mono open-tab" href="/resume.pdf" target="_blank" rel="noopener">Open<span class="long"> PDF</span> <span aria-hidden="true">↗</span></a>
+      <button class="x" type="button" data-close aria-label="Close résumé preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </header>
+  <div class="paper"><img id="resume-img" width="1530" height="1980" decoding="async" alt="One-page résumé: Software Engineer III at Cisco. Experience across four Cisco roles in AI agent workflows and firewall high availability, education at R. V. College of Engineering, and skills. Use Open PDF for selectable text."><p class="mono zoom-hint" aria-hidden="true"><span class="zi">Click</span><span class="zt">Tap</span> the page to zoom</p></div>
 </dialog>
 
 <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
