@@ -49,7 +49,7 @@
     W = r.width; H = r.height;
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = Math.max(44, Math.min(W, H) * 0.15);
+    R = Math.max(38, Math.min(120, Math.min(W, H) * 0.1));
   }
   function vel(x, y) {
     var X = x - ox, Y = y - oy, r2 = X * X + Y * Y, R2 = R * R;
@@ -64,7 +64,7 @@
     /* the body lives to the right of the type and drifts slowly; the cursor only leans on it */
     var narrow = W < 900;
     var rx = W * (narrow ? 0.8 : 0.75) + W * 0.025 * Math.sin(t * 0.21);
-    var ry = H * (narrow ? 0.22 : 0.42) + H * 0.05 * Math.sin(t * 0.29 + 1);
+    var ry = H * (narrow ? 0.22 : 0.38) + H * 0.04 * Math.sin(t * 0.29 + 1);
     tx = rx; ty = ry;
     if (px !== null) {
       tx += Math.max(-0.12 * W, Math.min(0.12 * W, (px - rx) * 0.3));
@@ -121,11 +121,11 @@
     }
     ctx.lineWidth = 1.25; ctx.strokeStyle = 'rgba(236,231,222,.28)'; ctx.stroke();
     /* a faint titanium halo where the boundary layer runs fastest */
-    var halo = ctx.createRadialGradient(ox, oy, R * 0.98, ox, oy, R * 1.9);
-    halo.addColorStop(0, 'rgba(96,140,255,.10)');
-    halo.addColorStop(0.35, 'rgba(205,92,160,.05)');
+    var halo = ctx.createRadialGradient(ox, oy, R * 0.98, ox, oy, R * 1.55);
+    halo.addColorStop(0, 'rgba(96,140,255,.09)');
+    halo.addColorStop(0.4, 'rgba(205,92,160,.04)');
     halo.addColorStop(1, 'rgba(226,178,89,0)');
-    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(ox, oy, R * 1.9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(ox, oy, R * 1.55, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#090b10'; ctx.beginPath(); ctx.arc(ox, oy, R * 0.97, 0, Math.PI * 2); ctx.fill();
     /* the body in the tunnel */
     ctx.beginPath(); ctx.arc(ox, oy, R * 0.975, 0, Math.PI * 2);
