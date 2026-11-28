@@ -449,7 +449,8 @@ dialog.palette[open] { animation: pop .22s var(--ease); }
 .bar-ha { grid-column: 1 / 15; background: linear-gradient(90deg, rgba(96,140,255,.85), rgba(96,140,255,.35)); }
 .bar-ai { grid-column: 9 / 17; background: linear-gradient(90deg, rgba(226,178,89,.45), var(--gold) 70%, var(--rose)); }
 .roles i { font-style: normal; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--soft); border: 1px solid var(--line-2); border-radius: 6px; display: flex; align-items: center; padding-left: 8px; overflow: hidden; white-space: nowrap; margin-right: 3px; }
-.r-int { grid-column: 1 / 3; } .r-1 { grid-column: 3 / 8; } .r-2 { grid-column: 8 / 16; } .r-3 { grid-column: 16 / 17; border-color: var(--ok) !important; color: var(--ok) !important; padding-left: 3px !important; }
+.r-int { grid-column: 1 / 3; } .r-1 { grid-column: 3 / 8; } .r-2 { grid-column: 8 / 16; } .r-3 { grid-column: 16 / 17; border-color: var(--ok) !important; color: var(--ok) !important; padding: 0 6px !important; justify-content: center; width: 100%; min-width: max-content; justify-self: end; position: relative; z-index: 1; margin-right: 0 !important; }
+@media (min-width: 601px) and (max-width: 860px) { .roles i { padding-left: 5px; letter-spacing: .02em; } }
 .js .lanes .lane-track b { transform: scaleX(0); }
 .lanes.on .lane-track b { transform: none; transition: transform 1.4s var(--ease); }
 .lanes.on .bar-ai { transition-delay: .35s; }

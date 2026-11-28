@@ -50,6 +50,46 @@
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     R = Math.max(38, Math.min(120, Math.min(W, H) * 0.1));
+    measure();
+  }
+  /* keep-out boxes: the name, kicker, lede, buttons and HUD, in canvas coordinates */
+  var keep = [];
+  function measure() {
+    var cr = c.getBoundingClientRect();
+    keep = [];
+    var rg = document.createRange();
+    hero.querySelectorAll('.kicker, h1 b, .lede, .cta a, .hud').forEach(function (el) {
+      /* text runs are measured by their glyphs, not their (full-width) block boxes */
+      var r;
+      if (el.matches('.kicker, h1 b, .lede')) { rg.selectNodeContents(el); r = rg.getBoundingClientRect(); }
+      else r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      keep.push([r.left - cr.left, r.top - cr.top, r.right - cr.left + 6, r.bottom - cr.top, el.matches('.hud')]);
+    });
+  }
+  function avoid(x, y) {
+    var pad = R + 22, lo = R + 8, hi = W - R - 8, top = R + 64, bot = H - R - 8;
+    x = Math.max(lo, Math.min(hi, x)); y = Math.max(top, Math.min(bot, y));
+    for (var pass = 0; pass < 3; pass++) {
+      var moved = false;
+      for (var i = 0; i < keep.length; i++) {
+        var k = keep[i], l = k[0] - pad, t = k[1] - pad, r = k[2] + pad, b = k[3] + pad;
+        if (x <= l || x >= r || y <= t || y >= b) continue;
+        /* nearest way out that stays on the canvas */
+        /* the type only pushes right, up or down, so the body never hides in a pocket left of the name */
+        var opts = k[4] ? [[l, y], [x, t]] : [[r, y], [x, t]], best = null, bd = 1e9;
+        for (var j = 0; j < opts.length; j++) {
+          var o = opts[j];
+          if (o[0] < lo || o[0] > hi || o[1] < top || o[1] > bot) continue;
+          var d = Math.abs(o[0] - x) + Math.abs(o[1] - y);
+          if (d < bd) { bd = d; best = o; }
+        }
+        if (!best) return null;
+        x = best[0]; y = best[1]; moved = true;
+      }
+      if (!moved) return [x, y];
+    }
+    return null;
   }
   function vel(x, y) {
     var X = x - ox, Y = y - oy, r2 = X * X + Y * Y, R2 = R * R;
@@ -65,12 +105,19 @@
     var narrow = W < 900;
     var rx = W * (narrow ? 0.8 : 0.75) + W * 0.025 * Math.sin(t * 0.21);
     var ry = H * (narrow ? 0.22 : 0.38) + H * 0.04 * Math.sin(t * 0.29 + 1);
-    tx = rx; ty = ry;
+    var rp = avoid(rx, ry); tx = rp ? rp[0] : rx; ty = rp ? rp[1] : ry;
+    var ease = 0.05;
     if (px !== null) {
-      tx += Math.max(-0.12 * W, Math.min(0.12 * W, (px - rx) * 0.3));
-      ty += Math.max(-0.18 * H, Math.min(0.18 * H, (py - ry) * 0.3));
+      /* follow the cursor directly; where it is over the type, the body slides along the type's edge */
+      var p = avoid(px, py);
+      if (!p) { /* boxed in: sit just right of the widest text at this height */
+        var edge = 0;
+        for (var q = 0; q < keep.length; q++) if (!keep[q][4]) edge = Math.max(edge, keep[q][2]);
+        p = avoid(edge + R + 22, py);
+      }
+      if (p) { tx = p[0]; ty = p[1]; ease = 0.16; } else { tx = ox; ty = oy; }
     }
-    if (first) { ox = tx; oy = ty; first = false; } else { ox += (tx - ox) * 0.045; oy += (ty - oy) * 0.045; }
+    if (first) { ox = tx; oy = ty; first = false; } else { ox += (tx - ox) * ease; oy += (ty - oy) * ease; }
 
     if (t0 < 0) { t0 = ms; last = ms; }
     var dt = Math.min(0.05, (ms - last) / 1000); last = ms;
@@ -145,6 +192,7 @@
   function still() { first = true; hudAt = 0; draw(performance.now()); }
 
   size();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   if (reduce) still(); else start();
 
   var rz = 0;
@@ -152,6 +200,7 @@
     cancelAnimationFrame(rz);
     rz = requestAnimationFrame(function () { size(); if (reduce) still(); });
   });
+  hero.addEventListener('pointerenter', measure);
   hero.addEventListener('pointermove', function (e) {
     var r = c.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top;
     if (reduce) { G = Gt; still(); }
