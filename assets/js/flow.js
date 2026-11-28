@@ -19,9 +19,9 @@
     [0.70, 'rgba(236,231,222,.05)'],
     [0.92, 'rgba(236,231,222,.085)'],
     [1.08, 'rgba(236,231,222,.125)'],
-    [1.30, 'rgba(226,178,89,.55)'],
-    [1.60, 'rgba(205,92,160,.72)'],
-    [9.00, 'rgba(96,140,255,.9)']
+    [1.30, 'rgba(226,178,89,.38)'],
+    [1.60, 'rgba(205,92,160,.5)'],
+    [9.00, 'rgba(96,140,255,.66)']
   ];
   var segs = BINS.map(function () { return []; });
   var tracer = [], pts = [], v = [0, 0];
@@ -61,9 +61,16 @@
   function draw(ms) {
     var start = performance.now();
     var t = ms / 1000, tx, ty, i, b;
-    if (px !== null) { tx = px; ty = py; }
-    else { tx = W * (0.72 + 0.1 * Math.sin(t * 0.31)); ty = H * (0.42 + 0.18 * Math.sin(t * 0.43 + 1)); }
-    if (first) { ox = tx; oy = ty; first = false; } else { ox += (tx - ox) * 0.08; oy += (ty - oy) * 0.08; }
+    /* the body lives to the right of the type and drifts slowly; the cursor only leans on it */
+    var narrow = W < 900;
+    var rx = W * (narrow ? 0.8 : 0.75) + W * 0.025 * Math.sin(t * 0.21);
+    var ry = H * (narrow ? 0.22 : 0.42) + H * 0.05 * Math.sin(t * 0.29 + 1);
+    tx = rx; ty = ry;
+    if (px !== null) {
+      tx += Math.max(-0.12 * W, Math.min(0.12 * W, (px - rx) * 0.3));
+      ty += Math.max(-0.18 * H, Math.min(0.18 * H, (py - ry) * 0.3));
+    }
+    if (first) { ox = tx; oy = ty; first = false; } else { ox += (tx - ox) * 0.045; oy += (ty - oy) * 0.045; }
 
     if (t0 < 0) { t0 = ms; last = ms; }
     var dt = Math.min(0.05, (ms - last) / 1000); last = ms;
@@ -93,9 +100,9 @@
         if (x > lim || y < -30 || y > H + 30) break;
       }
       var len = pts.length / 2;
-      if (len > 12 && !reduce) for (var j = 0; j < 2; j++) {
+      if (len > 12 && !reduce && i % 2 === 0) for (var j = 0; j < 1; j++) {
         var k0 = Math.floor(phase + (i * 0.37 + j * 0.5) * len) % len;
-        var k1 = Math.min(k0 + 7, len - 1);
+        var k1 = Math.min(k0 + 6, len - 1);
         if (k1 > k0) { tracer.push(pts[k0 * 2], pts[k0 * 2 + 1]); for (var k = k0 + 1; k <= k1; k++) tracer.push(pts[k * 2], pts[k * 2 + 1]); tracer.push(NaN, NaN); }
       }
     }
@@ -112,7 +119,14 @@
       if (tracer[i] !== tracer[i]) { pen = false; continue; }
       if (pen) ctx.lineTo(tracer[i], tracer[i + 1]); else { ctx.moveTo(tracer[i], tracer[i + 1]); pen = true; }
     }
-    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(236,231,222,.5)'; ctx.stroke();
+    ctx.lineWidth = 1.25; ctx.strokeStyle = 'rgba(236,231,222,.28)'; ctx.stroke();
+    /* a faint titanium halo where the boundary layer runs fastest */
+    var halo = ctx.createRadialGradient(ox, oy, R * 0.98, ox, oy, R * 1.9);
+    halo.addColorStop(0, 'rgba(96,140,255,.10)');
+    halo.addColorStop(0.35, 'rgba(205,92,160,.05)');
+    halo.addColorStop(1, 'rgba(226,178,89,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(ox, oy, R * 1.9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#090b10'; ctx.beginPath(); ctx.arc(ox, oy, R * 0.97, 0, Math.PI * 2); ctx.fill();
     /* the body in the tunnel */
     ctx.beginPath(); ctx.arc(ox, oy, R * 0.975, 0, Math.PI * 2);
     ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(236,231,222,.2)'; ctx.stroke();
