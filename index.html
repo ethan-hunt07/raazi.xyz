@@ -2,430 +2,672 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shiekh Raazi</title>
-<meta name="description" content="Shiekh Raazi. Software developer. Work, side projects, writing and résumé.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sheikh Raazi · Software Engineer, AI developer tools &amp; distributed systems</title>
+<meta name="description" content="Sheikh Raazi is a software engineer at Cisco building AI agent workflows, LLM root-cause analysis and high-availability systems for firewalls.">
+<meta name="author" content="Sheikh Raazi">
 <meta name="theme-color" content="#090b10">
-<meta property="og:title" content="Shiekh Raazi">
-<meta property="og:description" content="Software developer. Work, side projects, writing and résumé.">
-<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://raazi.xyz/">
+
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="raazi.xyz">
+<meta property="og:title" content="Sheikh Raazi · Software Engineer">
+<meta property="og:description" content="AI agent workflows, LLM root-cause analysis and high-availability systems at Cisco.">
 <meta property="og:url" content="https://raazi.xyz/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090b10'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23ece7de' stroke-width='2.5'/%3E%3Cpath d='M6 14c14 0 16-6 26-6s12 6 26 6' fill='none' stroke='%23e2b259' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M6 50c14 0 16 6 26 6s12-6 26-6' fill='none' stroke='%23608cff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://raazi.xyz/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sheikh Raazi, set over streamlines flowing around a cylinder">
+<meta property="profile:first_name" content="Sheikh">
+<meta property="profile:last_name" content="Raazi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://raazi.xyz/assets/img/og.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* Layout idea: a wind tunnel. Live streamlines flow behind an oversized serif name and bend
-   around the cursor; below it, everything is a quiet hairline index. Colour appears only
-   where the air speeds up, in the tints of heat-treated titanium. Single dark theme by choice. */
-:root {
-  --ink: #090b10;
-  --ink-2: #10131b;
-  --line: rgba(236, 231, 222, .13);
-  --bone: #ece7de;
-  --dim: #8d8f99;
-  --gold: #e2b259;
-  --rose: #cd5ca0;
-  --blue: #608cff;
-  --ti: linear-gradient(90deg, var(--gold), var(--rose) 55%, var(--blue));
-  --display: "Instrument Serif", "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --body: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --gutter: clamp(18px, 4vw, 56px);
-  color-scheme: dark;
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=7">
+
+<script src="/assets/js/flow.js?v=7" defer></script>
+<script src="/assets/js/lab.js?v=7" defer></script>
+<script src="/assets/js/app.js?v=7" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Sheikh Raazi",
+    "url": "https://raazi.xyz/",
+    "jobTitle": "Software Engineer III",
+    "worksFor": { "@type": "Organization", "name": "Cisco" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "R. V. College of Engineering" },
+    "knowsAbout": ["LLM agents", "Agent orchestration", "Model Context Protocol", "Context engineering", "Retrieval-augmented generation", "Distributed systems", "High availability", "Python", "C", "TypeScript"],
+    "sameAs": ["https://linkedin.com/in/raazi-sheikh", "https://github.com/raazi07"]
+  }
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; background: var(--ink); }
-body {
-  background: var(--ink);
-  color: var(--bone);
-  font-family: var(--body);
-  font-weight: 300;
-  font-size: 17px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-/* film grain */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
-::selection { background: var(--bone); color: var(--ink); }
-.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .09em; text-transform: uppercase; font-weight: 400; }
-.wrap { padding-inline: var(--gutter); max-width: 1320px; margin-inline: auto; }
-
-/* scroll progress */
-.progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 60; background: var(--ti); transform-origin: 0 50%; transform: scaleX(0); }
-
-/* nav */
-.nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
-.nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px; flex-wrap: wrap; }
-.mark { font-family: var(--display); font-style: italic; font-size: 26px; line-height: 1; }
-.nav nav { display: flex; gap: clamp(14px, 3vw, 34px); color: var(--dim); flex-wrap: wrap; }
-.nav nav a { position: relative; padding-block: 4px; transition: color .2s; }
-.nav nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ti); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s cubic-bezier(.2,.7,.1,1); }
-.nav nav a:hover { color: var(--bone); }
-.nav nav a:hover::after { transform: scaleX(1); }
-
-/* hero */
-.hero { cursor: crosshair; position: relative; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--line); }
-#flow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1;
-  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-.hero > .wrap { padding-top: clamp(130px, 22vh, 220px); padding-bottom: clamp(36px, 6vh, 64px); display: flex; flex-direction: column; gap: clamp(28px, 5vh, 56px); }
-.hero .kicker { color: var(--dim); display: flex; align-items: center; gap: 12px; }
-.hero .kicker i { width: 34px; height: 1px; background: var(--ti); display: block; }
-h1 {
-  font-family: var(--display); font-weight: 400;
-  font-size: clamp(4.2rem, 16.5vw, 15.5rem); line-height: .84; letter-spacing: -.035em;
-  pointer-events: none;
-}
-h1 span { display: block; overflow: hidden; padding-bottom: .09em; }
-h1 span b { display: block; font-weight: 400; animation: rise 1.1s cubic-bezier(.16,.8,.2,1) both; }
-h1 span + span { padding-left: clamp(0px, 9vw, 150px); margin-top: -.03em; }
-h1 span + span b { font-style: italic; animation-delay: .12s; }
-@keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
-.hero-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; }
-.hero-foot p { max-width: 34ch; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: #c9c6c0; }
-.hero-foot .hint { font-size: 12px; max-width: none; color: var(--dim); text-align: right; line-height: 1.9; }
-.hero-foot .hint em { font-style: normal; color: var(--bone); }
-
-/* statement */
-.statement { padding-block: clamp(72px, 13vw, 170px); }
-.statement p { font-family: var(--display); font-size: clamp(1.9rem, 4.6vw, 4rem); line-height: 1.08; letter-spacing: -.015em; max-width: 21ch; text-wrap: balance; }
-.statement p em { background: var(--ti); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
-
-/* sections */
-section.block { padding-bottom: clamp(72px, 11vw, 150px); }
-.head { display: flex; align-items: baseline; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-.head .mono { color: var(--dim); }
-.head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1; letter-spacing: -.02em; }
-.head .count { margin-left: auto; color: var(--dim); }
-
-/* index rows */
-.rows { list-style: none; }
-.rows:hover .row { opacity: .38; }
-.rows .row:hover { opacity: 1; }
-.row {
-  position: relative; display: grid; grid-template-columns: 1.2fr 1.5fr auto 28px; align-items: baseline; gap: 6px 28px;
-  padding: clamp(20px, 2.6vw, 34px) 6px; border-bottom: 1px solid var(--line);
-  transition: opacity .3s, padding .45s cubic-bezier(.2,.7,.1,1);
-}
-.row::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(420px circle at var(--mx, 50%) 50%, rgba(226,178,89,.09), rgba(96,140,255,.04) 45%, transparent 70%); }
-.row::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--ti); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2,.7,.1,1); }
-.row:hover::before { opacity: 1; }
-.row:hover::after { transform: scaleX(1); }
-.row:hover { padding-left: 22px; }
-.row h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 3.1vw, 2.6rem); line-height: 1.05; letter-spacing: -.01em; }
-.row:hover h3 { font-style: italic; }
-.row p { color: var(--dim); font-size: .98rem; max-width: 46ch; }
-.row .meta { color: var(--dim); white-space: nowrap; }
-.row .arrow { justify-self: end; font-size: 20px; line-height: 1; transition: transform .45s cubic-bezier(.2,.7,.1,1); }
-.row:hover .arrow { transform: translate(4px, -4px); }
-.note { margin-top: 18px; color: var(--dim); }
-
-/* résumé */
-.cv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 32px clamp(28px, 6vw, 96px); padding-top: 34px; }
-.cv aside p { color: #c9c6c0; max-width: 30ch; }
-.btn { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 14px 22px; border: 1px solid var(--line); border-radius: 999px; position: relative; overflow: hidden; transition: color .35s, border-color .35s; }
-.btn::before { content: ""; position: absolute; inset: 0; background: var(--bone); transform: translateY(101%); transition: transform .45s cubic-bezier(.2,.7,.1,1); z-index: -1; }
-.btn:hover { color: var(--ink); border-color: var(--bone); }
-.btn:hover::before { transform: none; }
-.cv ol { list-style: none; }
-.cv li { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.cv li:first-child { padding-top: 0; }
-.cv li .mono { color: var(--dim); padding-top: 6px; font-variant-numeric: tabular-nums; }
-.cv li strong { font-family: var(--display); font-weight: 400; font-size: 1.55rem; line-height: 1.15; display: block; }
-.cv li span.where { color: var(--dim); font-size: .96rem; }
-
-/* elsewhere */
-.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); border-left: 1px solid var(--line); }
-.links a { display: flex; flex-direction: column; justify-content: space-between; gap: 46px; padding: 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .3s; }
-.links a:hover { background: var(--ink-2); }
-.links a .mono { color: var(--dim); display: flex; justify-content: space-between; }
-.links a strong { font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1; }
-.links a:hover strong { font-style: italic; }
-
-/* footer */
-footer { border-top: 1px solid var(--line); padding-top: clamp(56px, 9vw, 120px); }
-footer .mono { color: var(--dim); }
-.hello { display: block; font-family: var(--display); font-size: clamp(3.4rem, 14vw, 13rem); line-height: .9; letter-spacing: -.035em; margin-top: 14px; }
-.hello em { background: var(--ti); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
-.mail { display: inline-block; margin-top: 26px; font-size: clamp(1.1rem, 2.2vw, 1.5rem); border-bottom: 1px solid var(--line); padding-bottom: 4px; transition: border-color .3s; }
-.mail:hover { border-color: var(--bone); }
-.colophon { display: flex; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-block: clamp(48px, 7vw, 90px) 30px; }
-
-@media (max-width: 760px) {
-  .row { grid-template-columns: 1fr 24px; }
-  .row h3 { grid-column: 1; }
-  .row .arrow { grid-column: 2; grid-row: 1; }
-  .row p, .row .meta { grid-column: 1 / -1; }
-  .row:hover { padding-left: 6px; }
-  .cv { grid-template-columns: 1fr; }
-  .cv li { grid-template-columns: 1fr; }
-  .hero-foot .hint { text-align: left; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-</style>
+</script>
 </head>
 <body>
-<div class="progress" id="progress"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
-<header class="hero" id="top">
-  <canvas id="flow" aria-hidden="true"></canvas>
-  <div class="nav">
-    <div class="wrap">
-      <a class="mark" href="#top">Raazi</a>
-      <nav class="mono" aria-label="Sections">
-        <a href="#work">Work</a>
-        <a href="#writing">Writing</a>
-        <a href="#resume">Résumé</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </div>
+<header class="nav" id="nav">
   <div class="wrap">
-    <p class="mono kicker"><i></i>Software developer</p>
-    <h1><span><b>Shiekh</b></span><span><b>Raazi</b></span></h1>
-    <div class="hero-foot">
-      <p>I build software, take on side projects that get out of hand, and write down what I learn along the way.</p>
-      <p class="mono hint"><em>Move your cursor. Click to spin it.</em><br>Streamlines computed live.<br>Ideal flow, so drag is exactly zero</p>
-    </div>
+    <a class="mark" href="#top" aria-label="Sheikh Raazi, back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="11" fill="none" stroke="#ece7de" stroke-width="3"/><path d="M4 16c14 0 16-7 28-7s14 7 28 7" fill="none" stroke="#e2b259" stroke-width="3" stroke-linecap="round"/><path d="M4 48c14 0 16 7 28 7s14-7 28-7" fill="none" stroke="#608cff" stroke-width="3" stroke-linecap="round"/></svg>
+      Raazi
+    </a>
+    <nav class="mono" aria-label="Sections">
+      <a href="#work">AI</a>
+      <a href="#systems">Systems</a>
+      <a href="#lab" class="hide-sm">Lab</a>
+      <a href="#experience" class="hide-sm">Experience</a>
+      <a href="#contact">Contact</a>
+      <button class="cmdk" type="button" data-open-palette aria-haspopup="dialog" aria-label="Open command palette">
+        <span>Menu</span><kbd data-mod>⌘K</kbd>
+      </button>
+    </nav>
   </div>
 </header>
 
-<main>
+<section class="hero" id="top" aria-label="Introduction">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="mono kicker"><i></i>Software Engineer III, Cisco <span aria-hidden="true">·</span> Bengaluru <span class="live">Open to new roles</span></p>
+    <h1 aria-label="Raazi Sheikh"><span><b>Raazi</b></span><span><b>Sheikh</b></span></h1>
+    <div class="hero-foot">
+      <div>
+        <p class="lede">I build AI developer tools and the reliable systems underneath them, from LLM agents that diagnose firewall bugs to failover that keeps the firewalls up.</p>
+        <div class="cta">
+          <a class="btn solid mono" href="#work">See the work <span aria-hidden="true">↓</span></a>
+          <a class="btn mono" href="/resume.pdf" download="Sheikh_Raazi_Resume.pdf">Résumé, PDF <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hud" aria-hidden="true">
+        <dl>
+          <dt>Flow</dt><dd>Potential, ideal</dd>
+          <dt>Circulation Γ</dt><dd id="hud-g">0.00</dd>
+          <dt>Peak speed</dt><dd id="hud-v">2.00 U∞</dd>
+          <dt>Body at</dt><dd id="hud-xy">—</dd>
+          <dt>Frame</dt><dd id="hud-ms">— ms</dd>
+        </dl>
+        <p><em>Move</em> to steer the cylinder<br><em>Click</em> to add spin · <em>Scroll</em> to speed up</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="main">
   <div class="wrap statement">
-    <p>This is where I keep the things I build, the work I've done with others, and the thoughts I haven't <em>finished thinking.</em></p>
+    <p>Four years keeping firewalls up through failover. Now I build the AI agents that help <em class="grad">debug them.</em></p>
+    <div class="tracks" aria-label="Two tracks">
+      <a href="#work"><span class="mono">01 · Applied AI</span><strong>Agents, LLM diagnosis, evals</strong><span class="go" aria-hidden="true">↓</span></a>
+      <a href="#systems"><span class="mono">02 · Systems</span><strong>Failover, state sync, Linux</strong><span class="go" aria-hidden="true">↓</span></a>
+    </div>
   </div>
 
-  <section class="block wrap" id="work">
-    <div class="head"><span class="mono">01</span><h2>Work</h2><span class="mono count">Selected</span></div>
-    <ul class="rows">
-      <li><a class="row" href="#work">
-        <h3>First project</h3>
-        <p>Placeholder. One line on what it is, who it was for and what changed because of it.</p>
-        <span class="mono meta">Side project</span><span class="arrow" aria-hidden="true">↗</span>
-      </a></li>
-      <li><a class="row" href="#work">
-        <h3>Second project</h3>
-        <p>Placeholder. Link this row to a live site, a repository or a case study.</p>
-        <span class="mono meta">Client work</span><span class="arrow" aria-hidden="true">↗</span>
-      </a></li>
-      <li><a class="row" href="#work">
-        <h3>Third project</h3>
-        <p>Placeholder. Something you built for someone else belongs here too.</p>
-        <span class="mono meta">Open source</span><span class="arrow" aria-hidden="true">↗</span>
-      </a></li>
-      <li><a class="row" href="#work">
-        <h3>Fourth project</h3>
-        <p>Placeholder. Experiments and unfinished ideas are welcome.</p>
-        <span class="mono meta">Experiment</span><span class="arrow" aria-hidden="true">↗</span>
-      </a></li>
-    </ul>
+  <div class="wrap">
+    <div class="metrics" role="list">
+      <div class="metric" role="listitem"><strong data-count="1000" data-suffix="+">1,000+</strong><span>engineers on Orbit, the AI developer platform I helped build</span></div>
+      <div class="metric" role="listitem"><strong data-count="104">104</strong><span>reusable agent skills, from bug intake to engineer-approved fixes</span></div>
+      <div class="metric" role="listitem"><strong data-count="90" data-suffix="%">90%</strong><span>faster high-availability config sync between firewall peers</span></div>
+      <div class="metric" role="listitem"><strong data-count="52">52</strong><span>high-availability defects triaged in one review half, 10 fixes shipped</span></div>
+    </div>
+  </div>
+
+  <!-- 01 APPLIED AI -->
+  <section class="block wrap" id="work" aria-labelledby="work-h">
+    <div class="head"><span class="mono">01</span><h2 id="work-h">Applied AI</h2><span class="mono count">Cisco · 2025 – now</span></div>
+
+    <div class="cases">
+      <article class="case">
+        <span class="mono n">01 / 02</span>
+        <div>
+          <h3>Orbit: agents that carry a bug to a fix</h3>
+          <span class="mono where">Cisco · 2026 · Agent orchestration</span>
+          <p class="sum">Orbit is Cisco's internal AI developer platform. I built the agent orchestration that takes a firewall defect from ticket to an engineer-approved change.</p>
+          <div class="case-stats">
+            <div><strong>1,000+</strong><span>engineers reached</span></div>
+            <div><strong>104</strong><span>agent skills</span></div>
+            <div><strong>8</strong><span>checkpointed stages</span></div>
+          </div>
+        </div>
+        <div>
+          <dl>
+            <div><dt class="mono">Problem</dt><dd>Fixing a defect meant carrying context by hand through intake, workspace setup, diagnosis, patching, builds, tests and review.</dd></div>
+            <div><dt class="mono">What I built</dt><dd>An eight-stage workflow where <b>every stage records state and evidence</b>, so the next stage starts informed and an interrupted run resumes where it stopped. I built the build-to-test pipeline and the standalone orchestration, and wrote the original agent-skills packaging and installer.</dd></div>
+            <div><dt class="mono">Shape</dt><dd>104 skills behind 15 entry points, packaged once and used from VS Code and from standalone agents like Codex and Claude Code.</dd></div>
+          </dl>
+          <ul class="tags" aria-label="Technologies"><li>Agent orchestration</li><li>Python</li><li>TypeScript</li><li>VS Code extension</li><li>FastAPI</li><li>Git · Perforce</li></ul>
+        </div>
+        <figure class="fig">
+          <div class="fig-scroll">
+            <svg viewBox="0 0 1000 300" role="img" aria-labelledby="f1t f1d">
+              <title id="f1t">Orbit architecture</title>
+              <desc id="f1d">The VS Code extension and standalone agents call 104 skills through 15 entry points. Skills drive an eight-stage workflow: intake, workspace, diagnose, patch, build, test, review and submit. Every stage writes state and evidence to a checkpoint store, and submit waits for an engineer's approval.</desc>
+              <g class="bx"><rect x="2" y="62" width="176" height="56" rx="10"/><text class="t" x="18" y="86">VS Code</text><text x="18" y="105">EXTENSION · TYPESCRIPT</text></g>
+              <g class="bx"><rect x="2" y="152" width="176" height="56" rx="10"/><text class="t" x="18" y="176">Codex · Claude Code</text><text x="18" y="195">STANDALONE AGENTS</text></g>
+              <path class="draw" pathLength="1" d="M178 90 C 200 90, 200 120, 222 120"/>
+              <path class="draw" pathLength="1" d="M178 180 C 200 180, 200 150, 222 150"/>
+              <g class="bx hot"><rect x="222" y="78" width="150" height="114" rx="10"/><text class="big" x="240" y="128">104</text><text x="240" y="150">AGENT SKILLS</text><text x="240" y="170">15 ENTRY POINTS</text></g>
+              <path class="draw" pathLength="1" d="M372 135 L 416 135"/>
+              <text x="430" y="84">8-STAGE WORKFLOW</text>
+              <path class="draw gold" pathLength="1" d="M430 135 L 976 135"/>
+              <path class="flow" d="M430 135 L 976 135"/>
+              <g class="stages">
+                <g class="bx"><circle cx="430" cy="135" r="11"/><text x="430" y="172" text-anchor="middle">INTAKE</text></g>
+                <g class="bx"><circle cx="508" cy="135" r="11"/><text x="508" y="172" text-anchor="middle">WORKSPACE</text></g>
+                <g class="bx"><circle cx="586" cy="135" r="11"/><text x="586" y="172" text-anchor="middle">DIAGNOSE</text></g>
+                <g class="bx"><circle cx="664" cy="135" r="11"/><text x="664" y="172" text-anchor="middle">PATCH</text></g>
+                <g class="bx"><circle cx="742" cy="135" r="11"/><text x="742" y="172" text-anchor="middle">BUILD</text></g>
+                <g class="bx"><circle cx="820" cy="135" r="11"/><text x="820" y="172" text-anchor="middle">TEST</text></g>
+                <g class="bx"><circle cx="898" cy="135" r="11"/><text x="898" y="172" text-anchor="middle">REVIEW</text></g>
+                <g class="bx gate"><circle cx="976" cy="135" r="11"/><text x="976" y="172" text-anchor="middle">SUBMIT</text><text class="acc" x="976" y="108" text-anchor="end">ENGINEER APPROVES ↓</text></g>
+              </g>
+              <g class="ticks"><path d="M430 186V232M508 186V232M586 186V232M664 186V232M742 186V232M820 186V232M898 186V232M976 186V232"/></g>
+              <g class="bx"><rect x="410" y="232" width="586" height="44" rx="10"/><text x="428" y="259">CHECKPOINT STORE · STATE + EVIDENCE PER STAGE · INTERRUPTED RUNS RESUME HERE</text></g>
+            </svg>
+          </div>
+          <figcaption class="mono"><span>Fig. 1 · How a defect moves through Orbit</span><span class="swipe" aria-hidden="true">Swipe ↔</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="case">
+        <span class="mono n">02 / 02</span>
+        <div>
+          <h3>An LLM root-cause engine you can audit</h3>
+          <span class="mono where">Cisco · 2026 · LLM systems</span>
+          <p class="sum">A diagnosis is only useful if an engineer can check it. This engine gathers evidence with tools, stays inside a token budget, and proves its citations before handing off.</p>
+          <div class="case-stats">
+            <div><strong>24K</strong><span>token evidence budget</span></div>
+            <div><strong>156</strong><span>labelled eval prompts</span></div>
+            <div><strong>267</strong><span>rubric assertions</span></div>
+          </div>
+        </div>
+        <div>
+          <dl>
+            <div><dt class="mono">Context</dt><dd>Prompts are assembled from repository troubleshooting skills plus <b>ranked, deduplicated</b> code, logs and prior findings. Large artifacts load by reference, and persisted inputs make every run replayable.</dd></div>
+            <div><dt class="mono">Tools &amp; retries</dt><dd><b>MCP tool calling</b> pulls crash excerpts and Git or Perforce history before the model interprets anything. An inconclusive result triggers one bounded retry with related-component evidence.</dd></div>
+            <div><dt class="mono">Verification &amp; evals</dt><dd>Each citation is checked against file, line range and revision. Skill selection is tested on 78 positive and 78 negative prompts, and output quality on 61 rubric-scored scenarios.</dd></div>
+          </dl>
+          <ul class="tags" aria-label="Technologies"><li>LLMs</li><li>Model Context Protocol</li><li>Context engineering</li><li>Evaluation</li><li>Python</li></ul>
+        </div>
+        <figure class="fig">
+          <div class="fig-scroll">
+            <svg viewBox="0 0 1000 310" role="img" aria-labelledby="f2t f2d">
+              <title id="f2t">Root-cause engine data flow</title>
+              <desc id="f2d">Tickets, crash logs, source code, version-control history and prior findings are fetched through MCP tools, ranked and deduplicated into a 24,000-token context with troubleshooting skills, interpreted by the LLM, and checked citation by citation before a diagnosis is handed off. An inconclusive result loops back for one wider retry.</desc>
+              <g class="bx"><rect x="2" y="20" width="170" height="40" rx="8"/><text x="16" y="45">TICKET · CRASH LOG</text></g>
+              <g class="bx"><rect x="2" y="76" width="170" height="40" rx="8"/><text x="16" y="101">SOURCE CODE</text></g>
+              <g class="bx"><rect x="2" y="132" width="170" height="40" rx="8"/><text x="16" y="157">GIT · PERFORCE HISTORY</text></g>
+              <g class="bx"><rect x="2" y="188" width="170" height="40" rx="8"/><text x="16" y="213">PRIOR FINDINGS</text></g>
+              <path class="draw" pathLength="1" d="M172 40 C 196 40, 196 110, 218 116"/>
+              <path class="draw" pathLength="1" d="M172 96 C 194 96, 196 118, 218 122"/>
+              <path class="draw" pathLength="1" d="M172 152 C 194 152, 196 130, 218 128"/>
+              <path class="draw" pathLength="1" d="M172 208 C 196 208, 196 140, 218 134"/>
+              <g class="bx"><rect x="218" y="86" width="132" height="84" rx="10"/><text class="t" x="234" y="118">MCP tools</text><text x="234" y="140">EVIDENCE FIRST,</text><text x="234" y="156">MODEL SECOND</text></g>
+              <path class="draw" pathLength="1" d="M350 128 L 392 128"/><path class="flow" d="M350 128 L 392 128"/>
+              <g class="bx hot"><rect x="392" y="62" width="188" height="132" rx="10"/><text class="t" x="408" y="92">Context</text><text x="408" y="114">RANKED · DEDUPED</text><text x="408" y="132">+ REPO SKILLS</text>
+                <rect class="meter" x="408" y="150" width="156" height="8" rx="4"/><rect class="meter-fill" x="408" y="150" width="118" height="8" rx="4"/><text x="408" y="178">≤ 24,000 TOKENS</text></g>
+              <path class="draw" pathLength="1" d="M580 128 L 622 128"/><path class="flow" d="M580 128 L 622 128"/>
+              <g class="bx"><rect x="622" y="86" width="110" height="84" rx="10"/><text class="t" x="640" y="124">LLM</text><text x="640" y="146">INTERPRET</text></g>
+              <path class="draw" pathLength="1" d="M732 128 L 774 128"/><path class="flow" d="M732 128 L 774 128"/>
+              <g class="bx verify"><rect x="774" y="74" width="132" height="108" rx="10"/><text class="t" x="790" y="106">Verify</text><text x="790" y="128">EVERY CITATION:</text><text x="790" y="146">FILE · LINES</text><text x="790" y="164">· REVISION</text></g>
+              <path class="draw" pathLength="1" d="M906 128 L 940 128"/>
+              <g class="bx out"><rect x="940" y="98" width="58" height="60" rx="10"/><text x="969" y="133" text-anchor="middle">✓</text></g>
+              <path class="draw rose" pathLength="1" d="M677 170 C 677 236, 284 236, 284 170"/>
+              <text class="acc rose" x="480" y="226" text-anchor="middle">INCONCLUSIVE → ONE BOUNDED RETRY, WIDER EVIDENCE</text>
+              <path class="sep" d="M2 262 H 998"/>
+              <text x="2" y="292">EVALS</text>
+              <text class="hi" x="80" y="292">78 + / 78 − SKILL-SELECTION PROMPTS</text>
+              <text class="hi" x="410" y="292">61 RUBRIC-SCORED SCENARIOS</text>
+              <text class="hi" x="680" y="292">267 ASSERTIONS · REPLAYABLE RUNS</text>
+            </svg>
+          </div>
+          <figcaption class="mono"><span>Fig. 2 · Evidence in, verified diagnosis out</span><span class="swipe" aria-hidden="true">Swipe ↔</span></figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="sub">
+      <span class="mono">More AI work at Cisco</span>
+      <ul class="rows">
+        <li><div class="row" tabindex="0">
+          <h3>Shared knowledge for AI debugging</h3>
+          <p>A central firewall-debugging knowledge base with component-specific skills, so agents reuse past diagnoses and treat them as leads to verify.</p>
+          <span class="mono meta">2026 · Applied AI</span><span class="arrow" aria-hidden="true"></span>
+        </div></li>
+        <li><div class="row" tabindex="0">
+          <h3>Bug intake &amp; triage</h3>
+          <p>Turns tickets, crash logs and linked diagnostics into an investigation brief with competing hypotheses and the evidence still missing.</p>
+          <span class="mono meta">2026 · Applied AI</span><span class="arrow" aria-hidden="true"></span>
+        </div></li>
+        <li><div class="row" tabindex="0">
+          <h3>Workflow telemetry</h3>
+          <p>Instrumented Orbit's VS Code extension and standalone agents with correlated run and invocation IDs. 300,000+ events in 30 days.</p>
+          <span class="mono meta">2026 · Observability</span><span class="arrow" aria-hidden="true"></span>
+        </div></li>
+        <li><div class="row" tabindex="0">
+          <h3>AI workflow observability</h3>
+          <p>PostgreSQL-backed Grafana views linking outcomes across eight bug-fix stages, with redacted failure drill-downs. 3,500+ bugs in 30 days.</p>
+          <span class="mono meta">2026 · Observability</span><span class="arrow" aria-hidden="true"></span>
+        </div></li>
+        <li><div class="row" tabindex="0">
+          <h3>Orbit's original backend</h3>
+          <p>Four FastAPI services with Pydantic validation behind a TypeScript VS Code extension: analysis, builds, test orchestration and review.</p>
+          <span class="mono meta">2026 · Backend</span><span class="arrow" aria-hidden="true"></span>
+        </div></li>
+        <li><div class="row" tabindex="0">
+          <h3>RAG troubleshooting service</h3>
+          <p>Turns firewall documentation into component-specific diagnostic steps for failover and sync problems. Developer efficiency up 60%.</p>
+          <span class="mono meta">2025 · Applied AI</span><span class="arrow" aria-hidden="true"></span>
+        </div></li>
+      </ul>
+    </div>
   </section>
 
-  <section class="block wrap" id="writing">
-    <div class="head"><span class="mono">02</span><h2>Writing</h2><span class="mono count">Notes &amp; essays</span></div>
-    <ul class="rows">
-      <li><a class="row" href="#writing">
-        <h3>Title of your first essay</h3>
-        <p>Placeholder. A sentence that makes someone want to read the rest.</p>
-        <span class="mono meta">Draft</span><span class="arrow" aria-hidden="true">↗</span>
-      </a></li>
-      <li><a class="row" href="#writing">
-        <h3>Title of a shorter note</h3>
-        <p>Placeholder. Half-formed thoughts count. That's what this section is for.</p>
-        <span class="mono meta">Draft</span><span class="arrow" aria-hidden="true">↗</span>
-      </a></li>
-      <li><a class="row" href="#writing">
-        <h3>Something you changed your mind about</h3>
-        <p>Placeholder. Replace with a real post when it's ready.</p>
-        <span class="mono meta">Draft</span><span class="arrow" aria-hidden="true">↗</span>
-      </a></li>
-    </ul>
+  <!-- 02 SYSTEMS -->
+  <section class="block wrap" id="systems" aria-labelledby="sys-h">
+    <div class="head"><span class="mono">02</span><h2 id="sys-h">Systems</h2><span class="mono count">Firewall high availability · 2023 – 2026</span></div>
+    <div class="sys-lead">
+      <p class="sys-big">Two firewalls that have to behave as one. I've worked on nearly every layer of that: the state machine, the sync paths, the cloud handoff, the box's resources, and the tools that explain it when it breaks.</p>
+      <p class="intro">C, Python and Linux on Cisco's ASA and Firepower Threat Defense, on physical appliances and as virtual firewalls in the cloud. <span class="hint-hover">Hover a component to find the work.</span><span class="hint-touch">Each number on the diagram matches a card below.</span></p>
+    </div>
+
+    <figure class="fig anatomy" id="anatomy">
+      <div class="fig-scroll">
+        <svg viewBox="0 0 1000 540" role="img" aria-labelledby="f3t f3d">
+          <title id="f3t">Anatomy of a high-availability firewall pair</title>
+          <desc id="f3d">An active and a standby firewall, each with a role state machine, configuration, Snort policy bundle and CPU and memory profile. A failover link carries heartbeats, hash-compared configuration sync and rsync delta policy sync. Above, cloud orchestration moves routes on failover. Below, an upgrade troubleshooter, snapshot diagnostics and defect fixes work across both units. Numbers mark the eight pieces of work described below.</desc>
+
+          <!-- cloud -->
+          <g class="hs" data-k="4">
+            <rect class="zone" x="300" y="10" width="400" height="70" rx="12"/>
+            <text class="t" x="318" y="40">Cloud orchestration</text>
+            <text x="318" y="62">AWS · AZURE · GCP · ROUTES + ADDRESSES MOVE</text>
+            <path class="draw gold" pathLength="1" d="M230 128 C 230 70, 270 45, 300 45"/>
+            <text class="acc" x="160" y="100">HANDOFF</text>
+            <g class="pin"><circle cx="700" cy="10" r="14"/><text x="700" y="15" text-anchor="middle">4</text></g>
+          </g>
+
+          <!-- active unit -->
+          <g class="unit act">
+            <rect class="shell" x="20" y="128" width="400" height="300" rx="16"/>
+            <text class="t" x="40" y="160">FW-A</text><text class="role" x="400" y="160" text-anchor="end">ACTIVE</text>
+          </g>
+          <!-- standby unit -->
+          <g class="unit">
+            <rect class="shell" x="580" y="128" width="400" height="300" rx="16"/>
+            <text class="t" x="600" y="160">FW-B</text><text class="role" x="960" y="160" text-anchor="end">STANDBY</text>
+          </g>
+
+          <!-- 1 state machine -->
+          <g class="hs" data-k="1">
+            <rect class="row" x="40" y="178" width="360" height="48" rx="9"/>
+            <text x="58" y="207">ROLE STATE MACHINE</text><text class="hi" x="380" y="207" text-anchor="end">ACTIVE ⇄ STANDBY</text>
+            <rect class="row" x="600" y="178" width="360" height="48" rx="9"/>
+            <text x="618" y="207">ROLE STATE MACHINE</text><text class="hi" x="940" y="207" text-anchor="end">TAKEOVER RULES</text>
+            <path class="link" d="M400 202 H 600"/><path class="flow ok" d="M400 202 H 600"/>
+            <text class="lbl" x="500" y="194" text-anchor="middle">HEARTBEAT</text>
+            <g class="pin"><circle cx="980" cy="178" r="14"/><text x="980" y="183" text-anchor="middle">1</text></g>
+          </g>
+          <!-- 2 config -->
+          <g class="hs" data-k="2">
+            <rect class="row" x="40" y="236" width="360" height="48" rx="9"/>
+            <text x="58" y="265">RUNNING CONFIG</text><text class="hi" x="380" y="265" text-anchor="end">#3f9a…c1</text>
+            <rect class="row" x="600" y="236" width="360" height="48" rx="9"/>
+            <text x="618" y="265">RUNNING CONFIG</text><text class="hi" x="940" y="265" text-anchor="end">#3f9a…c1</text>
+            <path class="link" d="M400 260 H 600"/><path class="flow" d="M400 260 H 600"/>
+            <text class="lbl" x="500" y="252" text-anchor="middle">HASH = HASH → SKIP</text>
+            <g class="pin"><circle cx="980" cy="236" r="14"/><text x="980" y="241" text-anchor="middle">2</text></g>
+          </g>
+          <!-- 3 policy -->
+          <g class="hs" data-k="3">
+            <rect class="row" x="40" y="294" width="360" height="48" rx="9"/>
+            <text x="58" y="323">SNORT POLICY BUNDLE</text><text class="hi" x="380" y="323" text-anchor="end">LAST VALID KEPT</text>
+            <rect class="row" x="600" y="294" width="360" height="48" rx="9"/>
+            <text x="618" y="323">SNORT POLICY BUNDLE</text><text class="hi" x="940" y="323" text-anchor="end">DELTA APPLIED</text>
+            <path class="link" d="M400 318 H 600"/><path class="flow" d="M400 318 H 600"/>
+            <text class="lbl" x="500" y="310" text-anchor="middle">RSYNC Δ</text>
+            <g class="pin"><circle cx="980" cy="294" r="14"/><text x="980" y="299" text-anchor="middle">3</text></g>
+          </g>
+          <!-- 5 resources -->
+          <g class="hs" data-k="5">
+            <rect class="row" x="40" y="352" width="360" height="56" rx="9"/>
+            <text x="58" y="385">CPU · MEMORY PROFILE</text>
+            <g class="cores">
+              <rect x="236" y="368" width="14" height="24" rx="3" class="c1"/><rect x="254" y="368" width="14" height="24" rx="3" class="c1"/><rect x="272" y="368" width="14" height="24" rx="3" class="c1"/><rect x="290" y="368" width="14" height="24" rx="3" class="c2"/><rect x="308" y="368" width="14" height="24" rx="3" class="c2"/><rect x="326" y="368" width="14" height="24" rx="3" class="c3"/><rect x="344" y="368" width="14" height="24" rx="3" class="c3"/><rect x="362" y="368" width="14" height="24" rx="3" class="c4"/>
+            </g>
+            <rect class="row" x="600" y="352" width="360" height="56" rx="9"/>
+            <text x="618" y="385">CPU · MEMORY PROFILE</text>
+            <g class="cores">
+              <rect x="796" y="368" width="14" height="24" rx="3" class="c1"/><rect x="814" y="368" width="14" height="24" rx="3" class="c1"/><rect x="832" y="368" width="14" height="24" rx="3" class="c1"/><rect x="850" y="368" width="14" height="24" rx="3" class="c2"/><rect x="868" y="368" width="14" height="24" rx="3" class="c2"/><rect x="886" y="368" width="14" height="24" rx="3" class="c3"/><rect x="904" y="368" width="14" height="24" rx="3" class="c3"/><rect x="922" y="368" width="14" height="24" rx="3" class="c4"/>
+            </g>
+            <text class="lbl" x="500" y="385" text-anchor="middle">CGROUPS · NUMA</text>
+            <g class="pin"><circle cx="20" cy="352" r="14"/><text x="20" y="357" text-anchor="middle">5</text></g>
+          </g>
+
+          <!-- tooling -->
+          <path class="ticks" d="M220 428 V 462 M780 428 V 462 M220 462 H 780"/>
+          <g class="hs" data-k="6">
+            <rect class="zone" x="20" y="476" width="300" height="56" rx="12"/>
+            <text x="40" y="499">UPGRADE TROUBLESHOOTER</text><text class="hi" x="40" y="518">5 STATES · 30+ REASONS</text>
+            <g class="pin"><circle cx="320" cy="476" r="14"/><text x="320" y="481" text-anchor="middle">6</text></g>
+          </g>
+          <g class="hs" data-k="7">
+            <rect class="zone" x="350" y="476" width="300" height="56" rx="12"/>
+            <text x="370" y="499">SNAPSHOT DIAGNOSTICS</text><text class="hi" x="370" y="518">ACTIVE vs STANDBY STATE</text>
+            <g class="pin"><circle cx="650" cy="476" r="14"/><text x="650" y="481" text-anchor="middle">7</text></g>
+          </g>
+          <g class="hs" data-k="8">
+            <rect class="zone" x="680" y="476" width="300" height="56" rx="12"/>
+            <text x="700" y="499">PRODUCTION DEFECTS</text><text class="hi" x="700" y="518">52 TRIAGED · 10 FIXED</text>
+            <g class="pin"><circle cx="980" cy="476" r="14"/><text x="980" y="481" text-anchor="middle">8</text></g>
+          </g>
+        </svg>
+      </div>
+      <figcaption class="mono"><span>Fig. 3 · An HA pair, and where my work sits in it</span><span class="swipe" aria-hidden="true">Swipe ↔</span></figcaption>
+    </figure>
+
+    <ol class="sys-grid">
+      <li class="sys-card" data-k="1" tabindex="0">
+        <span class="mono k"><b>1</b>2023 – 2024 · C</span>
+        <h3>Role transitions &amp; standby takeover</h3>
+        <p>Core HA state handling: how a unit moves between active and standby, the conditions under which the standby may take over, and how takeover interacts with application sync.</p>
+        <span class="mono foot">Failover correctness</span>
+      </li>
+      <li class="sys-card" data-k="2" tabindex="0">
+        <span class="mono k"><b>2</b>2024 · C</span>
+        <h3>Hash-based config sync</h3>
+        <p>When the failover link recovers, peers compare configuration checksums. A match skips the full transfer; a real change still syncs. Both paths tested on link recovery.</p>
+        <span class="stat"><strong>90%</strong> faster sync</span>
+      </li>
+      <li class="sys-card" data-k="3" tabindex="0">
+        <span class="mono k"><b>3</b>2023 · Python · rsync</span>
+        <h3>Delta policy replication</h3>
+        <p>Snort inspection policy bundles replicate from active to standby with rsync delta transfer, so unchanged data isn't resent and the standby stays ready to fail over.</p>
+        <span class="mono foot">Consistency &amp; readiness</span>
+      </li>
+      <li class="sys-card" data-k="4" tabindex="0">
+        <span class="mono k"><b>4</b>2025 – 2026 · C · Python</span>
+        <h3>Cloud-native failover</h3>
+        <p>The device-side handoff from the firewall's state machine to cloud orchestration, across two virtual firewall codebases (ASAv and virtual FTD), built into the virtual image. Traffic follows via route and address updates.</p>
+        <span class="stat"><strong>3</strong> clouds: AWS, Azure, GCP</span>
+      </li>
+      <li class="sys-card" data-k="5" tabindex="0">
+        <span class="mono k"><b>5</b>2024 – 2026 · C · Linux</span>
+        <h3>Profile-based CPU &amp; memory allocator</h3>
+        <p>Operator-chosen profiles become CPU sets and memory limits per firewall component, applied with Linux cgroups and NUMA-aware placement that respects locality and sibling threads.</p>
+        <span class="mono foot">VPN-heavy or IPS, same box</span>
+      </li>
+      <li class="sys-card" data-k="6" tabindex="0">
+        <span class="mono k"><b>6</b>2023 – 2025 · Python</span>
+        <h3>HA upgrade troubleshooter</h3>
+        <p>Classifies sync delays and upgrade failures into 5 HA state categories and 30+ normalized reasons, so operators and the upgrade flow know whether to wait, stop or collect diagnostics. Fixed runaway retries and recoverable failed states.</p>
+        <span class="stat"><strong>40%</strong> less upgrade downtime · 30% fewer issues</span>
+      </li>
+      <li class="sys-card" data-k="7" tabindex="0">
+        <span class="mono k"><b>7</b>2023 · Python</span>
+        <h3>Snapshot diagnostics</h3>
+        <p>A tool that captures firewall snapshots to compare active and standby state during an investigation, with device-state logging and failure reports that show exactly where collection stopped.</p>
+        <span class="stat"><strong>30%</strong> faster issue resolution</span>
+      </li>
+      <li class="sys-card" data-k="8" tabindex="0">
+        <span class="mono k"><b>8</b>2023 – 2025 · C</span>
+        <h3>Production defect resolution</h3>
+        <p>Diagnosed recurring HA defects in shipped firewalls with engineering and support, taking recurring issues from double digits to zero across release cycles.</p>
+        <span class="stat"><strong>52</strong> triaged · 10 fixes in one half</span>
+      </li>
+    </ol>
   </section>
 
-  <section class="block wrap" id="resume">
-    <div class="head"><span class="mono">03</span><h2>Résumé</h2><span class="mono count">The short version</span></div>
+  <!-- 03 LAB -->
+  <section class="block wrap" id="lab" aria-labelledby="lab-h">
+    <div class="head"><span class="mono">03</span><h2 id="lab-h">Lab</h2><span class="mono count">Things you can break</span></div>
+    <p class="intro">One system from each track, rebuilt as small simulations that run in your browser. They're simplified, but the logic mirrors how the real thing behaves.</p>
+
+    <div class="lab">
+      <!-- Failover simulator -->
+      <div class="panel" id="ha">
+        <div class="panel-head">
+          <div>
+            <h3>High-availability pair</h3>
+            <p>Two firewalls, one heartbeat. Change the config, cut the link, or kill the active unit, and watch the standby take over and hashes decide what to sync.</p>
+          </div>
+          <span class="mono" id="ha-state">Healthy</span>
+        </div>
+        <div class="panel-body">
+          <div class="stage ha">
+            <svg viewBox="0 0 560 330" role="img" aria-labelledby="ha-title ha-desc">
+              <title id="ha-title">Failover simulator</title>
+              <desc id="ha-desc">A cloud route points traffic to the active firewall. Two firewalls are joined by a failover link carrying heartbeats.</desc>
+              <g class="cloud">
+                <rect x="170" y="8" width="220" height="54" rx="10"/>
+                <text x="280" y="31" text-anchor="middle">CLOUD ROUTE TABLE</text>
+                <text x="280" y="49" text-anchor="middle" id="ha-route">10.0.0.0/16 → fw-a</text>
+              </g>
+              <path class="route" id="ha-path" d="M280 62 C 280 110, 140 100, 140 150"/>
+              <circle class="packet" r="3.5" id="ha-pkt" cx="280" cy="62"/>
+              <line class="link" id="ha-link" x1="230" y1="215" x2="330" y2="215"/>
+              <circle class="pulse" r="3" id="ha-beat" cx="230" cy="215" opacity="0"/>
+              <text class="label" x="280" y="240" text-anchor="middle" id="ha-linklabel">LINK</text>
+              <g class="node active" id="ha-a" transform="translate(40 150)">
+                <rect width="190" height="130" rx="12"/>
+                <circle class="dot" cx="170" cy="20" r="5"/>
+                <text x="18" y="26">FW-A</text>
+                <text class="role" x="18" y="66">Active</text>
+                <text class="hash" x="18" y="94">CFG v1</text>
+                <text class="hash" x="18" y="112" data-hash>#————</text>
+              </g>
+              <g class="node standby" id="ha-b" transform="translate(330 150)">
+                <rect width="190" height="130" rx="12"/>
+                <circle class="dot" cx="170" cy="20" r="5"/>
+                <text x="18" y="26">FW-B</text>
+                <text class="role" x="18" y="66">Standby</text>
+                <text class="hash" x="18" y="94">CFG v1</text>
+                <text class="hash" x="18" y="112" data-hash>#————</text>
+              </g>
+              <text class="label" x="280" y="318" text-anchor="middle" id="ha-sub">HEARTBEAT EVERY 700 MS · TAKEOVER AFTER 3 MISSED</text>
+            </svg>
+          </div>
+          <ol class="log" id="ha-log" aria-live="polite" aria-label="Failover event log"></ol>
+        </div>
+        <div class="controls">
+          <button class="btn sm mono" type="button" data-ha="config">Push config change</button>
+          <button class="btn sm mono" type="button" data-ha="link">Cut failover link</button>
+          <button class="btn sm mono" type="button" data-ha="kill">Fail active unit</button>
+          <button class="btn sm mono" type="button" data-ha="recover" disabled>Recover unit</button>
+          <button class="btn sm mono" type="button" data-ha="reset">Reset</button>
+        </div>
+      </div>
+
+      <!-- Orbit pipeline -->
+      <div class="panel" id="orbit">
+        <div class="panel-head">
+          <div>
+            <h3>A bug through Orbit</h3>
+            <p>Each stage checkpoints its state and evidence. Interrupt the run and it resumes from the last checkpoint, and nothing ships without an engineer's approval.</p>
+          </div>
+          <span class="mono" id="orbit-state">Idle</span>
+        </div>
+        <div class="panel-body">
+          <div class="stage">
+            <ol class="pipe" id="pipe">
+              <li data-stage="0"><i></i><strong>Intake</strong><span>Ticket, attachments, crash logs</span></li>
+              <li data-stage="1"><i></i><strong>Workspace</strong><span>Branch, sources, build env</span></li>
+              <li data-stage="2"><i></i><strong>Diagnose</strong><span>MCP evidence, LLM analysis</span></li>
+              <li data-stage="3"><i></i><strong>Patch</strong><span>Minimal fix at cited lines</span></li>
+              <li data-stage="4"><i></i><strong>Build</strong><span>Incremental image build</span></li>
+              <li data-stage="5"><i></i><strong>Test</strong><span>Targeted regression suite</span></li>
+              <li data-stage="6"><i></i><strong>Review</strong><span>Automated code review</span></li>
+              <li data-stage="7"><i></i><strong>Submit</strong><span>Engineer approves, then ships</span></li>
+            </ol>
+            <div class="budget">
+              <div class="mono"><span>Diagnosis context</span><span id="tok">0 / 24,000 tokens</span></div>
+              <div class="bar"><b id="tokbar"></b></div>
+            </div>
+          </div>
+          <ol class="log" id="orbit-log" aria-live="polite" aria-label="Orbit run log"></ol>
+        </div>
+        <div class="controls">
+          <button class="btn sm mono solid" type="button" data-orbit="run">Run a bug</button>
+          <button class="btn sm mono" type="button" data-orbit="interrupt" disabled>Interrupt</button>
+          <button class="btn sm mono" type="button" data-orbit="resume" disabled>Resume from checkpoint</button>
+          <button class="btn sm mono" type="button" data-orbit="approve" disabled>Approve &amp; submit</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 EXPERIENCE -->
+  <section class="block wrap" id="experience" aria-labelledby="exp-h">
+    <div class="head"><span class="mono">04</span><h2 id="exp-h">Experience</h2><span class="mono count">Cisco, four roles</span></div>
+    <div class="lanes" role="img" aria-label="Career tracks: high-availability systems from January 2023 to mid 2026, applied AI from 2025 to now, overlapping through 2025 and 2026.">
+      <div class="lane-axis mono" aria-hidden="true"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+      <div class="lane"><span class="mono lane-name">HA systems</span><div class="lane-track"><b class="bar-ha"></b></div></div>
+      <div class="lane"><span class="mono lane-name">Applied AI</span><div class="lane-track"><b class="bar-ai"></b></div></div>
+      <div class="lane"><span class="mono lane-name">Role</span><div class="lane-track roles" aria-hidden="true"><i class="r-int">Intern</i><i class="r-1">SE I</i><i class="r-2">SE II</i><i class="r-3">III</i></div></div>
+    </div>
     <div class="cv">
       <aside>
-        <p>Placeholder. Two sentences on what you do best and the kind of work you want more of.</p>
-        <a class="btn mono" href="resume.pdf">Full résumé, PDF <span aria-hidden="true">↓</span></a>
+        <p>From an intern on the firewall high-availability team to building the AI platform that helps that team ship fixes. I like problems where correctness matters and the system has to explain itself.</p>
+        <a class="btn mono" href="/resume.pdf" download="Sheikh_Raazi_Resume.pdf">Full résumé, PDF <span aria-hidden="true">↓</span></a>
+        <div class="skills">
+          <div><h3 class="mono">Applied AI</h3><p>LLM agents, agent orchestration, MCP, context engineering, RAG, fixture-based evaluation, workflow observability</p></div>
+          <div><h3 class="mono">Backend &amp; tooling</h3><p>Python, TypeScript, C++, Java, Perl, SQL, FastAPI, Pydantic, PostgreSQL, MongoDB, Grafana, VS Code extensions</p></div>
+          <div><h3 class="mono">Systems</h3><p>C, Linux, high availability, failover, state machines, state replication, config sync, rsync, cgroups, NUMA, AWS, Azure, GCP</p></div>
+        </div>
       </aside>
-      <ol>
-        <li><span class="mono">20XX – Now</span><div><strong>Role title</strong><span class="where">Company, placeholder</span></div></li>
-        <li><span class="mono">20XX – 20XX</span><div><strong>Role title</strong><span class="where">Company, placeholder</span></div></li>
-        <li><span class="mono">20XX – 20XX</span><div><strong>Degree or course</strong><span class="where">Institution, placeholder</span></div></li>
+      <ol class="timeline">
+        <li>
+          <span class="mono when now">Nov 2026 – Now</span>
+          <div>
+            <h3>Software Engineer III</h3>
+            <span class="org">Cisco · Bengaluru</span>
+            <ul>
+              <li>Shared debugging knowledge and component skills for Orbit's AI agents.</li>
+              <li>Workflow telemetry and Grafana observability across the bug-fix pipeline.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="mono when">Oct 2024 – Oct 2026</span>
+          <div>
+            <h3>Software Engineer II</h3>
+            <span class="org">Cisco · Bengaluru</span>
+            <ul>
+              <li>Agent orchestration and the 104-skill package for Orbit's end-to-end bug-fix workflow.</li>
+              <li>The LLM root-cause analysis engine, with MCP tool calling and verified citations.</li>
+              <li>Cloud-native firewall failover across AWS, Azure and GCP: the device-side handoff from the HA state machine to cloud orchestration, in C and Python.</li>
+              <li>Profile-based CPU and memory allocator with cgroups and NUMA-aware placement.</li>
+              <li>Triaged 52 HA defects and shipped 10 fixes in one review half; RAG troubleshooting service, developer efficiency up 60%.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="mono when">Aug 2023 – Sep 2024</span>
+          <div>
+            <h3>Software Engineer I</h3>
+            <span class="org">Cisco · Bengaluru</span>
+            <ul>
+              <li>Hash-based HA configuration sync, cutting sync time by 90%.</li>
+              <li>Standby takeover and application-sync transition handling in the HA state machine.</li>
+              <li>HA upgrade troubleshooter: 5 state categories, 30+ failure reasons, 40% less upgrade downtime.</li>
+              <li>Recurring production HA defects taken from double digits to zero across releases.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="mono when">Jan – Jul 2023</span>
+          <div>
+            <h3>Technical Intern I</h3>
+            <span class="org">Cisco · Bengaluru</span>
+            <ul>
+              <li>Snapshot diagnostics comparing active and standby state, cutting average resolution time by 30%.</li>
+              <li>Delta-based Snort policy sync from active to standby with rsync.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="mono when">2019 – 2023</span>
+          <div>
+            <h3>B.E., Electronics &amp; Instrumentation</h3>
+            <span class="org">R. V. College of Engineering · CGPA 8.28 / 10</span>
+          </div>
+        </li>
       </ol>
     </div>
   </section>
 
-  <section class="block wrap" id="elsewhere">
-    <div class="head"><span class="mono">04</span><h2>Elsewhere</h2><span class="mono count">Find me</span></div>
-    <div class="links">
-      <a href="https://github.com/"><span class="mono"><span>Code</span><span aria-hidden="true">↗</span></span><strong>GitHub</strong></a>
-      <a href="https://www.linkedin.com/"><span class="mono"><span>Career</span><span aria-hidden="true">↗</span></span><strong>LinkedIn</strong></a>
-      <a href="https://x.com/"><span class="mono"><span>Thoughts</span><span aria-hidden="true">↗</span></span><strong>X</strong></a>
-      <a href="#contact"><span class="mono"><span>Direct</span><span aria-hidden="true">↓</span></span><strong>Email</strong></a>
-    </div>
+  <!-- 05 SIDE PROJECTS -->
+  <section class="block wrap" id="projects" aria-labelledby="proj-h">
+    <div class="head"><span class="mono">05</span><h2 id="proj-h">Side projects</h2><span class="mono count">Outside Cisco</span></div>
+    <ul class="rows">
+      <li><div class="row" tabindex="0">
+        <h3>Ribh</h3>
+        <p>Billing and profit control for parts-and-fitting businesses on QuickBooks Online. Django, PostgreSQL and HTMX, with OAuth and encrypted tokens, hourly sync plus nightly re-checks, and a reconciliation check that matched QuickBooks' reports to the riyal across 12 months of anonymised client data.</p>
+        <span class="mono meta">Pilot · Private</span><span class="arrow" aria-hidden="true"></span>
+      </div></li>
+      <li><div class="row" tabindex="0">
+        <h3>Top Innovation Garage</h3>
+        <p>An English and Arabic Shopify storefront for an off-road and performance parts retailer in Qatar: a custom Liquid theme, a 111-product catalog migrated from 9 vendors, and a vehicle parts finder.</p>
+        <span class="mono meta">Shopify · Pre-launch</span><span class="arrow" aria-hidden="true"></span>
+      </div></li>
+      <li><a class="row" href="https://github.com/raazi07/Distributed-Control-Plane" rel="noopener">
+        <h3>Distributed Control Plane</h3>
+        <p>Java and Spring Boot. Transactional leader election and epoch-based fencing keep exactly one leader active through network partitions.</p>
+        <span class="mono meta">Open source</span><span class="arrow" aria-hidden="true">↗</span>
+      </a></li>
+      <li><a class="row" href="https://github.com/raazi07/http-metadata-inventory" rel="noopener">
+        <h3>HTTP Metadata Inventory</h3>
+        <p>A containerized FastAPI and async MongoDB service that extracts and indexes headers, cookies and page content with background workers.</p>
+        <span class="mono meta">Open source</span><span class="arrow" aria-hidden="true">↗</span>
+      </a></li>
+    </ul>
   </section>
 </main>
 
 <footer id="contact">
   <div class="wrap">
-    <span class="mono">05 &nbsp; Contact</span>
-    <span class="hello">Let's <em>talk.</em></span>
-    <a class="mail" href="mailto:hello@raazi.xyz">hello@raazi.xyz</a>
+    <span class="mono">06 &nbsp; Contact</span>
+    <h2 class="hello">Let's <em class="grad">talk.</em></h2>
+    <div class="reach">
+      <a class="mail" href="mailto:7raazi7@gmail.com">7raazi7@gmail.com</a>
+      <button class="btn sm mono" type="button" data-copy="7raazi7@gmail.com">Copy email</button>
+    </div>
+    <div class="links">
+      <a href="https://linkedin.com/in/raazi-sheikh" rel="noopener"><span class="mono"><span>Career</span><span aria-hidden="true">↗</span></span><strong>LinkedIn</strong></a>
+      <a href="https://github.com/raazi07" rel="noopener"><span class="mono"><span>Code</span><span aria-hidden="true">↗</span></span><strong>GitHub</strong></a>
+      <a href="/resume.pdf" download="Sheikh_Raazi_Resume.pdf"><span class="mono"><span>PDF</span><span aria-hidden="true">↓</span></span><strong>Résumé</strong></a>
+    </div>
     <div class="colophon mono">
-      <span>&copy; 2026 Shiekh Raazi</span>
-      <span>raazi.xyz</span>
+      <span>&copy; 2026 Sheikh Raazi</span>
+      <span>Hand-written HTML, CSS &amp; JS · No framework · No trackers</span>
+      <span>Press <kbd data-mod>⌘K</kbd></span>
     </div>
   </div>
 </footer>
 
-<script>
-(function () {
-  /* ---------- wind tunnel: potential flow around a cylinder that follows the cursor ---------- */
-  var hero = document.querySelector('.hero');
-  var c = document.getElementById('flow');
-  var ctx = c.getContext('2d');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W = 0, H = 0, R = 80, ox = 0, oy = 0, px = null, py = null, first = true, raf = 0, visible = true, G = 0, Gt = 0, ang = 0, t0 = -1, last = 0, phase = 0, boost = 0;
-  /* speed relative to free stream -> colour. Calm air is faint bone; fast air burns gold, rose, blue. */
-  var BINS = [
-    [0.70, 'rgba(236,231,222,.05)'],
-    [0.92, 'rgba(236,231,222,.085)'],
-    [1.08, 'rgba(236,231,222,.125)'],
-    [1.30, 'rgba(226,178,89,.55)'],
-    [1.60, 'rgba(205,92,160,.72)'],
-    [9.00, 'rgba(96,140,255,.9)']
-  ];
-  var segs = BINS.map(function () { return []; });
-  var tracer = [], pts = [], v = [0, 0];
+<dialog class="palette" id="palette" aria-label="Command palette">
+  <label>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span class="sr-only">Search commands</span>
+    <input id="palette-q" type="text" placeholder="Jump to a section or run a command…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+  </label>
+  <ul id="palette-list" role="listbox" aria-label="Commands"></ul>
+  <footer class="mono"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> run</span><span><kbd>esc</kbd> close</span></footer>
+</dialog>
 
-  function size() {
-    var r = c.getBoundingClientRect();
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = r.width; H = r.height;
-    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = Math.max(44, Math.min(W, H) * 0.15);
-  }
-  function vel(x, y) {
-    var X = x - ox, Y = y - oy, r2 = X * X + Y * Y, R2 = R * R;
-    if (r2 < R2) { var k = R * 1.001 / Math.sqrt(r2 || 1); X *= k; Y *= k; r2 = X * X + Y * Y; }
-    var q = R2 / (r2 * r2);
-    v[0] = 1 - q * (X * X - Y * Y) - G * R * Y / r2;
-    v[1] = -2 * q * X * Y + G * R * X / r2;
-  }
-  function draw(ms) {
-    var t = ms / 1000, tx, ty, i, b;
-    if (px !== null) { tx = px; ty = py; }
-    else { tx = W * (0.72 + 0.1 * Math.sin(t * 0.31)); ty = H * (0.47 + 0.2 * Math.sin(t * 0.43 + 1)); }
-    if (first) { ox = tx; oy = ty; first = false; } else { ox += (tx - ox) * 0.08; oy += (ty - oy) * 0.08; }
-
-    if (t0 < 0) { t0 = ms; last = ms; }
-    var dt = Math.min(0.05, (ms - last) / 1000); last = ms;
-    phase += dt * (24 + boost); boost *= 0.92;
-    G += (Gt - G) * 0.05; ang += G * 0.07;
-    var pr = reduce ? 1 : Math.min(1, (ms - t0) / 1500), lim = W * (1 - Math.pow(1 - pr, 3)) + 4;
-
-    ctx.clearRect(0, 0, W, H);
-    for (b = 0; b < segs.length; b++) segs[b].length = 0;
-    tracer.length = 0;
-
-    var n = Math.max(14, Math.round(H / 15)), ds = 7, max = Math.ceil(W / ds * 1.7);
-    for (i = 0; i < n; i++) {
-      var x = -2, y = (i + 0.5) * H / n; pts.length = 0; pts.push(x, y);
-      for (var s = 0; s < max; s++) {
-        vel(x, y); var sp = Math.hypot(v[0], v[1]); if (sp < 0.02) break;
-        var mx = x + v[0] / sp * ds * 0.5, my = y + v[1] / sp * ds * 0.5;
-        vel(mx, my); sp = Math.hypot(v[0], v[1]); if (sp < 0.02) break;
-        var nx = x + v[0] / sp * ds, ny = y + v[1] / sp * ds;
-        var dx = nx - ox, dy = ny - oy, d = Math.hypot(dx, dy);
-        if (d < R) { nx = ox + dx / d * R * 1.002; ny = oy + dy / d * R * 1.002; }
-        b = 0; while (sp > BINS[b][0]) b++;
-        segs[b].push(x, y, nx, ny);
-        x = nx; y = ny; pts.push(x, y);
-        if (x > lim || y < -30 || y > H + 30) break;
-      }
-      var len = pts.length / 2;
-      if (len > 12) for (var j = 0; j < 2; j++) {
-        var k0 = Math.floor(phase + (i * 0.37 + j * 0.5) * len) % len;
-        var k1 = Math.min(k0 + 7, len - 1);
-        if (k1 > k0) { tracer.push(pts[k0 * 2], pts[k0 * 2 + 1]); for (var k = k0 + 1; k <= k1; k++) tracer.push(pts[k * 2], pts[k * 2 + 1]); tracer.push(NaN, NaN); }
-      }
-    }
-    ctx.lineCap = 'round';
-    for (b = 0; b < segs.length; b++) {
-      var a = segs[b]; if (!a.length) continue;
-      ctx.beginPath();
-      for (i = 0; i < a.length; i += 4) { ctx.moveTo(a[i], a[i + 1]); ctx.lineTo(a[i + 2], a[i + 3]); }
-      ctx.lineWidth = b > 2 ? 1.25 : 1; ctx.strokeStyle = BINS[b][1]; ctx.stroke();
-    }
-    /* tracers: short bright dashes riding each streamline */
-    ctx.beginPath(); var pen = false;
-    for (i = 0; i < tracer.length; i += 2) {
-      if (tracer[i] !== tracer[i]) { pen = false; continue; }
-      if (pen) ctx.lineTo(tracer[i], tracer[i + 1]); else { ctx.moveTo(tracer[i], tracer[i + 1]); pen = true; }
-    }
-    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(236,231,222,.5)'; ctx.stroke();
-    /* the body in the tunnel */
-    ctx.beginPath(); ctx.arc(ox, oy, R * 0.975, 0, Math.PI * 2);
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(236,231,222,.2)'; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(ox - 5, oy); ctx.lineTo(ox + 5, oy); ctx.moveTo(ox, oy - 5); ctx.lineTo(ox, oy + 5);
-    ctx.strokeStyle = 'rgba(236,231,222,.35)'; ctx.stroke();
-    if (Math.abs(G) > 0.02) { /* spin marks on the cylinder */
-      ctx.beginPath();
-      for (i = 0; i < 3; i++) { var a2 = ang + i * 2.0944; ctx.moveTo(ox + Math.cos(a2) * R * 0.86, oy + Math.sin(a2) * R * 0.86); ctx.lineTo(ox + Math.cos(a2) * R * 0.975, oy + Math.sin(a2) * R * 0.975); }
-      ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(226,178,89,' + Math.min(0.9, Math.abs(G)) + ')'; ctx.stroke();
-    }
-  }
-  function loop(ms) { draw(ms); raf = visible ? requestAnimationFrame(loop) : 0; }
-  function start() { if (!raf && !reduce) raf = requestAnimationFrame(loop); }
-
-  size();
-  if (reduce) draw(0); else start();
-  window.addEventListener('resize', function () { size(); if (reduce) { first = true; draw(0); } });
-  hero.addEventListener('pointermove', function (e) {
-    var r = c.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top;
-    if (reduce) { first = true; draw(0); }
-  });
-  ['pointerleave', 'pointerup', 'pointercancel'].forEach(function (ev) {
-    hero.addEventListener(ev, function (e) { if (ev !== 'pointerup' || e.pointerType !== 'mouse') px = null; });
-  });
-  hero.addEventListener('click', function (e) {
-    if (e.target.closest('a')) return;
-    Gt = Gt ? 0 : 1.1;
-    if (reduce) { G = Gt; first = true; draw(0); }
-  });
-  var sy = window.scrollY;
-  window.addEventListener('scroll', function () { boost = Math.min(160, boost + Math.abs(window.scrollY - sy) * 0.9); sy = window.scrollY; }, { passive: true });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) start(); }).observe(hero);
-  }
-  document.addEventListener('visibilitychange', function () { visible = !document.hidden; if (visible) start(); });
-
-  /* ---------- row spotlight + scroll progress ---------- */
-  document.querySelectorAll('.row').forEach(function (row) {
-    row.addEventListener('pointermove', function (e) {
-      var r = row.getBoundingClientRect(); row.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    });
-  });
-  var bar = document.getElementById('progress');
-  function prog() {
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
-  }
-  window.addEventListener('scroll', prog, { passive: true }); prog();
-})();
-</script>
+<div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
