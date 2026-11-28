@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Sheikh Raazi · Software Engineer, AI developer tools &amp; distributed systems</title>
 <meta name="description" content="Sheikh Raazi is a software engineer at Cisco building AI agent workflows, LLM root-cause analysis and high-availability systems for firewalls.">
@@ -17,27 +17,26 @@
 <meta property="og:title" content="Sheikh Raazi · Software Engineer">
 <meta property="og:description" content="AI agent workflows, LLM root-cause analysis and high-availability systems at Cisco.">
 <meta property="og:url" content="https://raazi.xyz/">
-<meta property="og:image" content="https://raazi.xyz/assets/img/og.png">
+<meta property="og:image" content="https://raazi.xyz/assets/img/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sheikh Raazi, set over streamlines flowing around a cylinder">
 <meta property="profile:first_name" content="Sheikh">
 <meta property="profile:last_name" content="Raazi">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://raazi.xyz/assets/img/og.png">
+<meta name="twitter:image" content="https://raazi.xyz/assets/img/og.png?v=2">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=11">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=15">
 
-<script src="/assets/js/flow.js?v=11" defer></script>
-<script src="/assets/js/lab.js?v=11" defer></script>
-<script src="/assets/js/app.js?v=11" defer></script>
+<script src="/assets/js/flow.js?v=15" defer></script>
+<script src="/assets/js/lab.js?v=15" defer></script>
+<script src="/assets/js/app.js?v=15" defer></script>
 
 <script type="application/ld+json">
 {
@@ -151,7 +150,7 @@
         </div>
         <figure class="fig">
           <div class="fig-scroll">
-            <svg viewBox="0 0 1000 300" role="img" aria-labelledby="f1t f1d">
+            <svg class="fig-w" viewBox="0 0 1000 300" role="img" aria-labelledby="f1t f1d">
               <title id="f1t">Orbit architecture</title>
               <desc id="f1d">The VS Code extension and standalone agents call 104 skills through 15 entry points. Skills drive an eight-stage workflow: intake, workspace, diagnose, patch, build, test, review and submit. Every stage writes state and evidence to a checkpoint store, and submit waits for an engineer's approval.</desc>
               <g class="bx"><rect x="2" y="62" width="176" height="56" rx="10"/><text class="t" x="18" y="86">VS Code</text><text x="18" y="105">EXTENSION · TYPESCRIPT</text></g>
@@ -175,6 +174,21 @@
               </g>
               <g class="ticks"><path d="M430 186V232M508 186V232M586 186V232M664 186V232M742 186V232M820 186V232M898 186V232M976 186V232"/></g>
               <g class="bx"><rect x="410" y="232" width="586" height="44" rx="10"/><text x="428" y="259">CHECKPOINT STORE · STATE + EVIDENCE PER STAGE · INTERRUPTED RUNS RESUME HERE</text></g>
+            </svg>
+            <svg class="fig-m" viewBox="0 0 320 490" role="img" aria-labelledby="f1mt f1d">
+              <title id="f1mt">Orbit architecture</title>
+              <g class="bx"><rect x="0" y="0" width="148" height="52" rx="10"/><text class="t" x="14" y="25">VS Code</text><text x="14" y="42">EXTENSION</text></g>
+              <g class="bx"><rect x="160" y="0" width="160" height="52" rx="10"/><text class="t" x="172" y="25">Agents</text><text x="172" y="42">CODEX · CLAUDE CODE</text></g>
+              <path class="draw" pathLength="1" d="M76 52 C 76 70, 130 66, 130 84"/>
+              <path class="draw" pathLength="1" d="M244 52 C 244 70, 190 66, 190 84"/>
+              <g class="bx hot"><rect x="60" y="84" width="200" height="64" rx="10"/><text class="big" x="76" y="130">104</text><text x="152" y="112">AGENT SKILLS</text><text x="152" y="130">15 ENTRY POINTS</text></g>
+              <path class="draw" pathLength="1" d="M160 148 C 160 172, 28 164, 28 191"/>
+              <text x="170" y="176">8-STAGE WORKFLOW</text>
+              <path class="draw gold" pathLength="1" d="M28 200 V 466"/>
+              <path class="flow" d="M28 200 V 466"/>
+              <g class="stages"><g class="bx"><circle cx="28" cy="200" r="9"/><text x="48" y="204">INTAKE</text></g><g class="bx"><circle cx="28" cy="238" r="9"/><text x="48" y="242">WORKSPACE</text></g><g class="bx"><circle cx="28" cy="276" r="9"/><text x="48" y="280">DIAGNOSE</text></g><g class="bx"><circle cx="28" cy="314" r="9"/><text x="48" y="318">PATCH</text></g><g class="bx"><circle cx="28" cy="352" r="9"/><text x="48" y="356">BUILD</text></g><g class="bx"><circle cx="28" cy="390" r="9"/><text x="48" y="394">TEST</text></g><g class="bx"><circle cx="28" cy="428" r="9"/><text x="48" y="432">REVIEW</text></g><g class="bx gate"><circle cx="28" cy="466" r="9"/><text x="48" y="470">SUBMIT</text><text class="acc" x="104" y="470">· ENGINEER APPROVES</text></g></g>
+              <g class="ticks"><path d="M122 200H250M122 238H250M122 276H250M122 314H250M122 352H250M122 390H250M122 428H250M232 466H250"/></g>
+              <g class="bx"><rect x="250" y="184" width="70" height="298" rx="10"/><text x="285" y="333" text-anchor="middle" transform="rotate(90 285 333)">CHECKPOINT STORE · STATE + EVIDENCE</text></g>
             </svg>
           </div>
           <figcaption class="mono"><span>Fig. 1 · How a defect moves through Orbit</span><span class="swipe" aria-hidden="true">Swipe ↔</span></figcaption>
@@ -203,7 +217,7 @@
         </div>
         <figure class="fig">
           <div class="fig-scroll">
-            <svg viewBox="0 0 1000 310" role="img" aria-labelledby="f2t f2d">
+            <svg class="fig-w" viewBox="0 0 1000 310" role="img" aria-labelledby="f2t f2d">
               <title id="f2t">Root-cause engine data flow</title>
               <desc id="f2d">Tickets, crash logs, source code, version-control history and prior findings are fetched through MCP tools, ranked and deduplicated into a 24,000-token context with troubleshooting skills, interpreted by the LLM, and checked citation by citation before a diagnosis is handed off. An inconclusive result loops back for one wider retry.</desc>
               <g class="bx"><rect x="2" y="20" width="170" height="40" rx="8"/><text x="16" y="45">TICKET · CRASH LOG</text></g>
@@ -232,6 +246,31 @@
               <text class="hi" x="410" y="292">61 RUBRIC-SCORED SCENARIOS</text>
               <text class="hi" x="680" y="292">267 ASSERTIONS · REPLAYABLE RUNS</text>
             </svg>
+            <svg class="fig-m" viewBox="0 0 320 626" role="img" aria-labelledby="f2mt f2d">
+              <title id="f2mt">Root-cause engine data flow</title>
+              <g class="bx"><rect x="0" y="0" width="152" height="34" rx="8"/><text x="12" y="22">TICKET · CRASH LOG</text></g>
+              <g class="bx"><rect x="168" y="0" width="152" height="34" rx="8"/><text x="180" y="22">SOURCE CODE</text></g>
+              <g class="bx"><rect x="0" y="44" width="152" height="34" rx="8"/><text x="12" y="66">GIT · PERFORCE</text></g>
+              <g class="bx"><rect x="168" y="44" width="152" height="34" rx="8"/><text x="180" y="66">PRIOR FINDINGS</text></g>
+              <path class="draw" pathLength="1" d="M76 78 C 76 96, 130 92, 130 110"/>
+              <path class="draw" pathLength="1" d="M244 78 C 244 96, 190 92, 190 110"/>
+              <g class="bx"><rect x="40" y="110" width="240" height="60" rx="10"/><text class="t" x="56" y="138">MCP tools</text><text x="56" y="158">EVIDENCE FIRST, MODEL SECOND</text></g>
+              <path class="draw" pathLength="1" d="M160 170 V 196"/><path class="flow" d="M160 170 V 196"/>
+              <g class="bx hot"><rect x="40" y="196" width="240" height="104" rx="10"/><text class="t" x="56" y="224">Context</text><text x="56" y="244">RANKED, DEDUPED + SKILLS</text>
+                <rect class="meter" x="56" y="258" width="208" height="8" rx="4"/><rect class="meter-fill" x="56" y="258" width="158" height="8" rx="4"/><text x="56" y="286">≤ 24,000 TOKENS</text></g>
+              <path class="draw" pathLength="1" d="M160 300 V 326"/><path class="flow" d="M160 300 V 326"/>
+              <g class="bx"><rect x="40" y="326" width="240" height="52" rx="10"/><text class="t" x="56" y="358">LLM</text><text x="110" y="357">INTERPRET THE EVIDENCE</text></g>
+              <path class="draw" pathLength="1" d="M160 378 V 404"/><path class="flow" d="M160 378 V 404"/>
+              <g class="bx verify"><rect x="40" y="404" width="240" height="64" rx="10"/><text class="t" x="56" y="432">Verify</text><text x="56" y="452">CHECKS FILE · LINES · REV</text></g>
+              <path class="draw" pathLength="1" d="M160 468 V 494"/>
+              <g class="bx out"><rect x="110" y="494" width="100" height="40" rx="10"/><text x="160" y="521" text-anchor="middle">✓</text></g>
+              <path class="draw rose" pathLength="1" d="M280 352 C 314 352, 314 140, 280 140"/>
+              <text class="acc rose" x="309" y="246" text-anchor="middle" transform="rotate(90 309 246)">1 BOUNDED RETRY</text>
+              <path class="sep" d="M0 556 H 320"/>
+              <text x="0" y="580">EVALS</text>
+              <text class="hi" x="0" y="600">78 + / 78 − SKILL-SELECTION PROMPTS</text>
+              <text class="hi" x="0" y="618">61 SCENARIOS · 267 ASSERTIONS</text>
+            </svg>
           </div>
           <figcaption class="mono"><span>Fig. 2 · Evidence in, verified diagnosis out</span><span class="swipe" aria-hidden="true">Swipe ↔</span></figcaption>
         </figure>
@@ -241,32 +280,32 @@
     <div class="sub">
       <span class="mono">More AI work at Cisco</span>
       <ul class="rows">
-        <li><div class="row" tabindex="0">
+        <li><div class="row static">
           <h3>Shared knowledge for AI debugging</h3>
           <p>A central firewall-debugging knowledge base with component-specific skills, so agents reuse past diagnoses and treat them as leads to verify.</p>
           <span class="mono meta">2026 · Applied AI</span><span class="arrow" aria-hidden="true"></span>
         </div></li>
-        <li><div class="row" tabindex="0">
+        <li><div class="row static">
           <h3>Bug intake &amp; triage</h3>
           <p>Turns tickets, crash logs and linked diagnostics into an investigation brief with competing hypotheses and the evidence still missing.</p>
           <span class="mono meta">2026 · Applied AI</span><span class="arrow" aria-hidden="true"></span>
         </div></li>
-        <li><div class="row" tabindex="0">
+        <li><div class="row static">
           <h3>Workflow telemetry</h3>
           <p>Instrumented Orbit's VS Code extension and standalone agents with correlated run and invocation IDs. 300,000+ events in 30 days.</p>
           <span class="mono meta">2026 · Observability</span><span class="arrow" aria-hidden="true"></span>
         </div></li>
-        <li><div class="row" tabindex="0">
+        <li><div class="row static">
           <h3>AI workflow observability</h3>
           <p>PostgreSQL-backed Grafana views linking outcomes across eight bug-fix stages, with redacted failure drill-downs. 3,500+ bugs in 30 days.</p>
           <span class="mono meta">2026 · Observability</span><span class="arrow" aria-hidden="true"></span>
         </div></li>
-        <li><div class="row" tabindex="0">
+        <li><div class="row static">
           <h3>Orbit's original backend</h3>
           <p>Four FastAPI services with Pydantic validation behind a TypeScript VS Code extension: analysis, builds, test orchestration and review.</p>
           <span class="mono meta">2026 · Backend</span><span class="arrow" aria-hidden="true"></span>
         </div></li>
-        <li><div class="row" tabindex="0">
+        <li><div class="row static">
           <h3>RAG troubleshooting service</h3>
           <p>Turns firewall documentation into component-specific diagnostic steps for failover and sync problems. Developer efficiency up 60%.</p>
           <span class="mono meta">2025 · Applied AI</span><span class="arrow" aria-hidden="true"></span>
@@ -285,7 +324,7 @@
 
     <figure class="fig anatomy" id="anatomy">
       <div class="fig-scroll">
-        <svg viewBox="0 0 1000 540" role="img" aria-labelledby="f3t f3d">
+        <svg class="fig-w" viewBox="0 0 1000 540" role="img" aria-labelledby="f3t f3d">
           <title id="f3t">Anatomy of a high-availability firewall pair</title>
           <desc id="f3d">An active and a standby firewall, each with a role state machine, configuration, Snort policy bundle and CPU and memory profile. A failover link carries heartbeats, hash-compared configuration sync and rsync delta policy sync. Above, cloud orchestration moves routes on failover. Below, an upgrade troubleshooter, snapshot diagnostics and defect fixes work across both units. Numbers mark the eight pieces of work described below.</desc>
 
@@ -373,6 +412,20 @@
             <text x="700" y="499">PRODUCTION DEFECTS</text><text class="hi" x="700" y="518">52 TRIAGED · 10 FIXED</text>
             <g class="pin"><circle cx="980" cy="476" r="14"/><text x="980" y="481" text-anchor="middle">8</text></g>
           </g>
+        </svg>
+        <svg class="fig-m" viewBox="0 -8 320 832" role="img" aria-labelledby="f3mt f3d">
+          <title id="f3mt">Anatomy of a high-availability firewall pair</title>
+          <g class="hs" data-k="4"><rect class="zone" x="40" y="0" width="240" height="64" rx="12"/><text class="t" x="56" y="28">Cloud orchestration</text><text x="56" y="50">AWS · AZURE · GCP</text>
+            <g class="pin"><circle cx="280" cy="2" r="10"/><text x="280" y="6" text-anchor="middle">4</text></g>
+            <path class="draw gold" pathLength="1" d="M120 100 V 64"/><text class="acc" x="128" y="88">HANDOFF</text></g>
+          <g class="unit act"><rect class="shell" x="0" y="100" width="320" height="230" rx="14"/><text class="t" x="16" y="128">FW-A</text><text class="role" x="304" y="128" text-anchor="end">ACTIVE</text></g>
+          <g class="unit"><rect class="shell" x="0" y="406" width="320" height="230" rx="14"/><text class="t" x="16" y="434">FW-B</text><text class="role" x="304" y="434" text-anchor="end">STANDBY</text></g>
+          <g class="hs" data-k="1"><rect class="row" x="12" y="140" width="296" height="40" rx="8"/><g class="pin"><circle cx="30" cy="160" r="10"/><text x="30" y="164" text-anchor="middle">1</text></g><text x="48" y="165">STATE MACHINE</text><text class="hi" x="296" y="165" text-anchor="end">ACTIVE ⇄ STANDBY</text><rect class="row" x="12" y="446" width="296" height="40" rx="8"/><text x="28" y="471">STATE MACHINE</text><text class="hi" x="296" y="471" text-anchor="end">TAKEOVER RULES</text><path class="link" d="M56 330 V 352 M56 380 V 406"/><path class="flow ok" d="M56 330 V 352 M56 380 V 406"/><text class="lbl" x="56" y="370" text-anchor="middle">HEARTBEAT</text></g>
+          <g class="hs" data-k="2"><rect class="row" x="12" y="186" width="296" height="40" rx="8"/><g class="pin"><circle cx="30" cy="206" r="10"/><text x="30" y="210" text-anchor="middle">2</text></g><text x="48" y="211">RUNNING CONFIG</text><text class="hi" x="296" y="211" text-anchor="end">#3f9a…c1</text><rect class="row" x="12" y="492" width="296" height="40" rx="8"/><text x="28" y="517">RUNNING CONFIG</text><text class="hi" x="296" y="517" text-anchor="end">#3f9a…c1</text><path class="link" d="M160 330 V 352 M160 380 V 406"/><path class="flow" d="M160 330 V 352 M160 380 V 406"/><text class="lbl" x="160" y="370" text-anchor="middle">HASH = HASH</text></g>
+          <g class="hs" data-k="3"><rect class="row" x="12" y="232" width="296" height="40" rx="8"/><g class="pin"><circle cx="30" cy="252" r="10"/><text x="30" y="256" text-anchor="middle">3</text></g><text x="48" y="257">SNORT POLICY</text><text class="hi" x="296" y="257" text-anchor="end">LAST VALID KEPT</text><rect class="row" x="12" y="538" width="296" height="40" rx="8"/><text x="28" y="563">SNORT POLICY</text><text class="hi" x="296" y="563" text-anchor="end">DELTA APPLIED</text><path class="link" d="M264 330 V 352 M264 380 V 406"/><path class="flow" d="M264 330 V 352 M264 380 V 406"/><text class="lbl" x="264" y="370" text-anchor="middle">RSYNC Δ</text></g>
+          <g class="hs" data-k="5"><rect class="row" x="12" y="278" width="296" height="40" rx="8"/><g class="pin"><circle cx="30" cy="298" r="10"/><text x="30" y="302" text-anchor="middle">5</text></g><text x="48" y="303">CPU · MEMORY</text><g class="cores"><rect x="200" y="288" width="10" height="20" rx="2" class="c1"/><rect x="213" y="288" width="10" height="20" rx="2" class="c1"/><rect x="226" y="288" width="10" height="20" rx="2" class="c1"/><rect x="239" y="288" width="10" height="20" rx="2" class="c2"/><rect x="252" y="288" width="10" height="20" rx="2" class="c2"/><rect x="265" y="288" width="10" height="20" rx="2" class="c3"/><rect x="278" y="288" width="10" height="20" rx="2" class="c3"/><rect x="291" y="288" width="10" height="20" rx="2" class="c4"/></g><rect class="row" x="12" y="584" width="296" height="40" rx="8"/><text x="28" y="609">CPU · MEMORY</text><g class="cores"><rect x="200" y="594" width="10" height="20" rx="2" class="c1"/><rect x="213" y="594" width="10" height="20" rx="2" class="c1"/><rect x="226" y="594" width="10" height="20" rx="2" class="c1"/><rect x="239" y="594" width="10" height="20" rx="2" class="c2"/><rect x="252" y="594" width="10" height="20" rx="2" class="c2"/><rect x="265" y="594" width="10" height="20" rx="2" class="c3"/><rect x="278" y="594" width="10" height="20" rx="2" class="c3"/><rect x="291" y="594" width="10" height="20" rx="2" class="c4"/></g></g>
+          <path class="ticks" d="M160 636 V 660"/>
+          <g class="hs" data-k="6"><rect class="zone" x="0" y="660" width="320" height="46" rx="10"/><g class="pin"><circle cx="22" cy="683" r="10"/><text x="22" y="687" text-anchor="middle">6</text></g><text x="44" y="680">UPGRADE TROUBLESHOOTER</text><text class="hi" x="44" y="696">5 STATES · 30+ REASONS</text></g><g class="hs" data-k="7"><rect class="zone" x="0" y="716" width="320" height="46" rx="10"/><g class="pin"><circle cx="22" cy="739" r="10"/><text x="22" y="743" text-anchor="middle">7</text></g><text x="44" y="736">SNAPSHOT DIAGNOSTICS</text><text class="hi" x="44" y="752">ACTIVE vs STANDBY STATE</text></g><g class="hs" data-k="8"><rect class="zone" x="0" y="772" width="320" height="46" rx="10"/><g class="pin"><circle cx="22" cy="795" r="10"/><text x="22" y="799" text-anchor="middle">8</text></g><text x="44" y="792">PRODUCTION DEFECTS</text><text class="hi" x="44" y="808">52 TRIAGED · 10 FIXED</text></g>
         </svg>
       </div>
       <figcaption class="mono"><span>Fig. 3 · An HA pair, and where my work sits in it</span><span class="swipe" aria-hidden="true">Swipe ↔</span></figcaption>
@@ -535,7 +588,7 @@
       <div class="lane-axis mono" aria-hidden="true"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
       <div class="lane"><span class="mono lane-name">HA systems</span><div class="lane-track"><b class="bar-ha"></b></div></div>
       <div class="lane"><span class="mono lane-name">Applied AI</span><div class="lane-track"><b class="bar-ai"></b></div></div>
-      <div class="lane"><span class="mono lane-name">Role</span><div class="lane-track roles" aria-hidden="true"><i class="r-int">Intern</i><i class="r-1">SE I</i><i class="r-2">SE II</i><i class="r-3">III</i></div></div>
+      <div class="lane role-lane"><span class="mono lane-name">Role</span><div class="lane-track roles" aria-hidden="true"><i class="r-int">Intern</i><i class="r-1">SE I</i><i class="r-2">SE II</i><i class="r-3">III</i></div></div>
     </div>
     <div class="cv">
       <aside>
@@ -652,7 +705,7 @@
     <div class="colophon mono">
       <span>&copy; 2026 Sheikh Raazi</span>
       <span>Hand-written HTML, CSS &amp; JS · No framework · No trackers</span>
-      <span>Press <kbd data-mod>⌘K</kbd></span>
+      <span class="colo-end"><button class="linkish" type="button" data-open-palette>Menu <kbd data-mod>⌘K</kbd></button><a class="linkish" href="#top">Back to top <span aria-hidden="true">↑</span></a></span>
     </div>
   </div>
 </footer>

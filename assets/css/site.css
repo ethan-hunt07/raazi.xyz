@@ -3,6 +3,12 @@
    around the cursor; below it, a quiet hairline index. Colour appears only where the air
    speeds up, in the tints of heat-treated titanium. Single dark theme by choice. */
 
+/* Self-hosted fonts (SIL Open Font License), Latin subset */
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/instrument-serif-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("/assets/fonts/instrument-serif-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/assets/fonts/geist-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/assets/fonts/geist-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   --ink: #090b10;
   --ink-2: #0e1118;
@@ -473,6 +479,34 @@ dialog.cv-dlg::backdrop { background: rgba(5, 6, 9, .72); -webkit-backdrop-filte
   .cv-dlg header { padding-left: 16px; }
 }
 
+
+/* ---------- polish pass ---------- */
+/* rows that aren't links: no hover affordance that promises a click */
+.row.static { cursor: default; }
+.row.static:hover { padding-left: 6px; }
+.row.static:hover h3 { font-style: normal; }
+.row.static::after, .row.static .arrow { display: none; }
+.rows:hover .row.static { opacity: 1; }
+/* footer actions */
+.colo-end { display: inline-flex; gap: 22px; align-items: center; }
+.linkish { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--dim); display: inline-flex; gap: 8px; align-items: center; transition: color .2s; }
+.linkish:hover { color: var(--bone); }
+@media (hover: none) and (pointer: coarse) { .linkish kbd { display: none; } }
+/* comfortable tap targets on touch screens */
+@media (hover: none) and (pointer: coarse) {
+  .nav nav a { padding-block: 12px; }
+  .mark { padding-block: 9px; }
+}
+/* experience skills side by side on tablets */
+@media (min-width: 600px) and (max-width: 860px) {
+  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; }
+}
+/* career chart on phones: the role row is too narrow to label, the timeline below lists the roles */
+@media (max-width: 600px) {
+  .lane.role-lane { display: none; }
+  .lane-name { font-size: 10px; line-height: 1.3; }
+}
+
 /* ---------- reveal on scroll (only for elements that start below the fold) ---------- */
 .pre { opacity: 0; transform: translateY(16px); }
 .in { opacity: 1; transform: none; transition: opacity .6s var(--ease), transform .6s var(--ease); }
@@ -505,3 +539,21 @@ dialog.cv-dlg::backdrop { background: rgba(5, 6, 9, .72); -webkit-backdrop-filte
 .roles i { background: var(--ink-2); }
 
 @media (max-width: 640px) { .cv-dlg .long { display: none; } }
+
+/* ---------- phone versions of the diagrams ---------- */
+.fig svg.fig-m { display: none; }
+@media (max-width: 700px) {
+  .fig svg.fig-w { display: none; }
+  .fig svg.fig-m, .anatomy svg.fig-m { display: block; min-width: 0; width: 100%; max-width: 420px; margin-inline: auto; }
+  .fig .swipe { display: none !important; }
+  .fig-scroll { overflow: visible; padding: 20px 16px; }
+}
+
+/* lab simulators: larger in-diagram labels on phones */
+@media (max-width: 600px) {
+  .lab .stage { padding: 16px 10px; }
+  .ha .node text { font-size: 19px; }
+  .ha .node .role { font-size: 38px; }
+  .ha .cloud text, .ha .label { font-size: 16px; }
+  .log { min-height: 160px; font-size: 12.5px; }
+}
