@@ -6,6 +6,10 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* "Pause motion" (app.js) stops the looping visuals; the simulations themselves keep working */
+  var paused = false;
+  try { paused = localStorage.getItem('motion') === 'off'; } catch (e) {}
+  window.addEventListener('motion', function (e) { paused = !!e.detail; });
   var $ = function (s, r) { return (r || document).querySelector(s); };
 
   /* ---------- shared: log + helpers ---------- */
@@ -171,7 +175,7 @@
 
     /* heartbeat clock */
     function animateBeat(fromId) {
-      if (reduce) return;
+      if (reduce || paused) return;
       var x0 = fromId === 'a' ? 230 : 330, x1 = fromId === 'a' ? 330 : 230, t0 = performance.now();
       els.beat.setAttribute('opacity', '1');
       (function step(now) {
@@ -197,7 +201,7 @@
     /* packet riding the route */
     var pk = 0;
     function packets(now) {
-      if (!visible || reduce) { pk = 0; return; }
+      if (!visible || reduce || paused) { pk = 0; return; }
       var len = els.path.getTotalLength(), k = (now / 1400) % 1;
       var p = els.path.getPointAtLength(len * k);
       var up = active().alive;
@@ -211,6 +215,7 @@
       clearInterval(beatTimer);
       if (on) { beatTimer = setInterval(tick, 700); if (!pk) pk = requestAnimationFrame(packets); }
     });
+    window.addEventListener('motion', function () { if (visible && !pk) pk = requestAnimationFrame(packets); });
 
     root.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ha]'); if (!b) return;
@@ -240,7 +245,7 @@
     function set(i, cls) { items[i].className = cls || ''; }
     function tokens(n) {
       tok.textContent = n.toLocaleString('en-US') + ' / ' + BUDGET.toLocaleString('en-US') + ' tokens';
-      bar.style.width = Math.min(100, n / BUDGET * 100) + '%';
+      bar.style.transform = 'scaleX(' + Math.min(1, n / BUDGET) + ')';
     }
     function buttons(mode) {
       btn.run.disabled = mode === 'running' || mode === 'interrupted' || mode === 'approval';

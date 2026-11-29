@@ -9,6 +9,21 @@
   document.documentElement.classList.add('js');
   $$('[data-mod]').forEach(function (k) { k.textContent = isMac ? '⌘K' : 'Ctrl K'; });
 
+  /* ---------- pause motion: hero flow, failover packets and looping diagram dashes ----------
+     flow.js and lab.js read the same stored choice on load and listen for the 'motion' event */
+  var still = false, mBtn = $('[data-motion]');
+  try { still = localStorage.getItem('motion') === 'off'; } catch (e) {}
+  function setMotion(off, save) {
+    still = off;
+    document.documentElement.classList.toggle('still', off);
+    if (mBtn) $('.mt', mBtn).textContent = off ? 'Play motion' : 'Pause motion';
+    if (!save) return;
+    try { if (off) localStorage.setItem('motion', 'off'); else localStorage.removeItem('motion'); } catch (e) {}
+    window.dispatchEvent(new CustomEvent('motion', { detail: off }));
+  }
+  setMotion(still, false);
+  if (mBtn) mBtn.addEventListener('click', function () { setMotion(!still, true); });
+
   /* ---------- toast ---------- */
   var toastEl = $('#toast'), toastT = 0;
   function toast(msg) {
@@ -46,7 +61,7 @@
 
   /* ---------- reveal: only elements that start below the fold, so nothing flashes ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var targets = $$('.statement p, .tracks, .metric, .case > div, .case > .n, .sub, .sys-lead, .sys-card, .panel, .timeline > li, .cv aside, #projects .rows li, .hello, .links');
+    var targets = $$('.statement p, .tracks, .metric, .case > div, .sub, .sys-lead, .sys-card, .panel, .timeline > li, .cv aside, #projects .rows li, .hello, .links');
     var rev = new IntersectionObserver(function (en) {
       en.forEach(function (e) {
         if (!e.isIntersecting) return;
@@ -155,11 +170,11 @@
       var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
       paper.classList.toggle('zoomed');
       /* keep the spot that was clicked under the pointer */
-      requestAnimationFrame(function () { setTimeout(function () {
-        var n = cvImg.getBoundingClientRect(), pr = paper.getBoundingClientRect();
+      requestAnimationFrame(function () {
+        var n = cvImg.getBoundingClientRect();
         paper.scrollLeft += (n.left + fx * n.width) - e.clientX;
         paper.scrollTop += (n.top + fy * n.height) - e.clientY;
-      }, 320); });
+      });
     });
     cvd.addEventListener('click', function (e) { if (e.target === cvd) cvd.close(); });
     $('[data-close]', cvd).addEventListener('click', function () { cvd.close(); });
@@ -188,7 +203,8 @@
     { label: 'View résumé', hint: 'Preview', run: function () { showResume(); }, keys: 'resume cv preview' },
     { label: 'Download résumé (PDF)', hint: 'Action', run: function () { var a = document.createElement('a'); a.href = '/resume.pdf'; a.download = 'Sheikh_Raazi_Resume.pdf'; a.click(); }, keys: 'resume cv pdf' },
     { label: 'Open LinkedIn', hint: 'Link', run: open('https://linkedin.com/in/raazi-sheikh'), keys: 'career' },
-    { label: 'Open GitHub', hint: 'Link', run: open('https://github.com/raazi07'), keys: 'code' },
+    { label: 'Open GitHub', hint: 'Link', run: open('https://github.com/ethan-hunt07'), keys: 'code' },
+    { label: 'Pause or play motion', hint: 'Action', run: function () { setMotion(!still, true); }, keys: 'animation stop reduce motion' },
     { label: 'Back to top', hint: 'Navigate', run: go('top'), keys: 'home hero' }
   ];
   var shown = CMDS, sel = 0;
@@ -202,7 +218,7 @@
       var li = document.createElement('li');
       li.id = 'cmd-' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === sel ? 'true' : 'false');
       var a = document.createElement('span'); a.textContent = c.label;
-      var b = document.createElement('span'); b.className = 'mono'; b.textContent = c.hint;
+      var b = document.createElement('span'); b.className = 'label'; b.textContent = c.hint;
       li.append(a, b);
       li.addEventListener('click', function () { exec(i); });
       li.addEventListener('pointermove', function () { if (sel !== i) { sel = i; mark(); } });

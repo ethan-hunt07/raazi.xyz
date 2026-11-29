@@ -11,10 +11,13 @@
   if (!hero || !c || !c.getContext) return;
   var ctx = c.getContext('2d');
   var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var reduce = mq.matches;
+  /* the visitor can also pause motion from the hero (app.js owns the button) */
+  var paused = false;
+  try { paused = localStorage.getItem('motion') === 'off'; } catch (e) {}
+  var reduce = mq.matches || paused;
 
   var W = 0, H = 0, R = 80, ox = 0, oy = 0, px = null, py = null, first = true;
-  var raf = 0, visible = true, G = 0, Gt = 0, ang = 0, t0 = -1, last = 0, phase = 0, boost = 0;
+  var raf = 0, onscreen = true, visible = !document.hidden, G = 0, Gt = 0, ang = 0, t0 = -1, last = 0, phase = 0, boost = 0;
   var BINS = [
     [0.70, 'rgba(236,231,222,.05)'],
     [0.92, 'rgba(236,231,222,.085)'],
@@ -58,13 +61,13 @@
     var cr = c.getBoundingClientRect();
     keep = [];
     var rg = document.createRange();
-    hero.querySelectorAll('.kicker, h1 b, .lede, .cta a, .hud').forEach(function (el) {
+    hero.querySelectorAll('.kicker, h1 b, .lede, .cta a, .hud, .motion').forEach(function (el) {
       /* text runs are measured by their glyphs, not their (full-width) block boxes */
       var r;
       if (el.matches('.kicker, h1 b, .lede')) { rg.selectNodeContents(el); r = rg.getBoundingClientRect(); }
       else r = el.getBoundingClientRect();
       if (!r.width || !r.height) return;
-      keep.push([r.left - cr.left, r.top - cr.top, r.right - cr.left + 6, r.bottom - cr.top, el.matches('.hud')]);
+      keep.push([r.left - cr.left, r.top - cr.top, r.right - cr.left + 6, r.bottom - cr.top, el.matches('.hud, .motion')]);
     });
   }
   function avoid(x, y) {
@@ -215,9 +218,16 @@
   });
   var sy = window.scrollY;
   window.addEventListener('scroll', function () { boost = Math.min(160, boost + Math.abs(window.scrollY - sy) * 0.9); sy = window.scrollY; }, { passive: true });
+  /* run only while the hero is on screen and the tab is in front */
+  function seen() { visible = onscreen && !document.hidden; if (visible) start(); }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) start(); }).observe(hero);
+    new IntersectionObserver(function (en) { onscreen = en[0].isIntersecting; seen(); }).observe(hero);
   }
-  document.addEventListener('visibilitychange', function () { visible = !document.hidden; if (visible) start(); });
-  mq.addEventListener && mq.addEventListener('change', function (e) { reduce = e.matches; if (reduce) still(); else start(); });
+  document.addEventListener('visibilitychange', seen);
+  function calm() {
+    reduce = mq.matches || paused;
+    if (reduce) { cancelAnimationFrame(raf); raf = 0; still(); } else start();
+  }
+  mq.addEventListener && mq.addEventListener('change', calm);
+  window.addEventListener('motion', function (e) { paused = !!e.detail; calm(); });
 })();
