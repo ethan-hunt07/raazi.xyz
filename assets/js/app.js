@@ -1,4 +1,4 @@
-/* Page behaviour: nav state, scroll progress, reveal, counters, spotlight, copy, command palette. */
+/* Page behaviour: nav state, scroll progress, reveal, counters, copy, command palette. */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -136,15 +136,6 @@
     }, { threshold: .6 });
     $$('[data-count]').forEach(function (el) { if (el.getBoundingClientRect().top > window.innerHeight * .9) cio.observe(el); });
   }
-
-  /* ---------- pointer spotlight on rows and case studies ---------- */
-  $$('.row, .case').forEach(function (el) {
-    el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
 
   /* ---------- copy email ---------- */
   function copy(text) {
